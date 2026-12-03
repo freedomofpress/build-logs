@@ -1,0 +1,1128 @@
+Script started on 2026-12-03 19:14:32+00:00 [COMMAND="./scripts/container.sh ./scripts/build-rpm.sh" TERM="xterm-256color" TTY="/dev/pts/7" COLUMNS="184" LINES="35"]
+STEP 1/11: FROM quay.io/fedora/fedora:41
+STEP 2/11: RUN dnf install -y make && dnf clean all -y
+--> Using cache a4bd32a2fb995bc56fc6c02ec9e68bb33b2ad48bf16ed0c5f29cbd70b9d48344
+--> a4bd32a2fb99
+STEP 3/11: WORKDIR /app
+--> Using cache 6e4cc2151298c6e272d04fc308cd74d606d76777d51b8d34be6f92398f23a823
+--> 6e4cc2151298
+STEP 4/11: COPY Makefile Makefile
+--> Using cache 258caeb4e7f079068b2c96c75a76630498e93581df00a8eaeb73f697d6bf1824
+--> 258caeb4e7f0
+STEP 5/11: COPY rpm-build/SPECS rpm-build/SPECS
+--> Using cache 3616e9de02570c67a8df97ee3e360175d42e4ea668996b08f1f3055db216f673
+--> 3616e9de0257
+STEP 6/11: ARG DEPS=build-deps
+--> Using cache 942c51a0b7c7f3f54ddcf491e0b0c8335633a83a9160f9e87d89f7ee3e2d939b
+--> 942c51a0b7c7
+STEP 7/11: RUN make ${DEPS} && dnf clean all -y
+dnf install -y git file rpmdevtools dnf-plugins-core rpm-build rpmlint
+Updating and loading repositories:
+ Fedora 41 openh264 (From Cisco) - x86_ 100% |  71.0   B/s |   5.8 KiB |  01m23s
+ Fedora 41 - x86_64 - Updates           100% | 107.4 KiB/s |  11.8 MiB |  01m52s
+>>> Curl error (56): Failure when receiving data from the peer for https://ftp-s
+ Fedora 41 - x86_64                     100% | 187.6 KiB/s |  40.3 MiB |  03m40s
+>>> Curl error (28): Timeout was reached for https://fedora-archive.ip-connect.i
+>>> Curl error (92): Stream error in the HTTP/2 framing layer for https://fedora
+Repositories loaded.
+Package                            Arch   Version                 Repository      Size
+Installing:
+ dnf-plugins-core                  noarch 4.10.1-1.fc41           updates     22.8 KiB
+ file                              x86_64 5.45-7.fc41             fedora     103.5 KiB
+ git                               x86_64 2.52.0-1.fc41           updates     56.4 KiB
+ rpm-build                         x86_64 4.20.1-1.fc41           updates    193.8 KiB
+ rpmdevtools                       noarch 9.6-8.fc41              fedora     213.8 KiB
+ rpmlint                           noarch 2.6.1-1.fc41            updates      1.1 MiB
+Installing dependencies:
+ add-determinism                   x86_64 0.3.6-3.fc41            updates      2.4 MiB
+ ansible-srpm-macros               noarch 1-16.fc41               fedora      35.7 KiB
+ binutils                          x86_64 2.43.1-14.fc41          updates     27.5 MiB
+ build-reproducibility-srpm-macros noarch 0.3.6-3.fc41            updates    735.0   B
+ cpio                              x86_64 2.15-2.fc41             fedora       1.1 MiB
+ dash                              x86_64 0.5.12-4.fc41           fedora     167.2 KiB
+ dbus                              x86_64 1:1.14.10-4.fc41        fedora       0.0   B
+ dbus-broker                       x86_64 36-5.fc41               updates    386.8 KiB
+ dbus-common                       noarch 1:1.14.10-4.fc41        fedora      11.2 KiB
+ dbus-libs                         x86_64 1:1.14.10-4.fc41        fedora     368.9 KiB
+ debugedit                         x86_64 5.1-6.fc41              updates    200.9 KiB
+ desktop-file-utils                x86_64 0.27-2.fc41             fedora     230.4 KiB
+ device-mapper                     x86_64 1.02.199-4.fc41         fedora     348.2 KiB
+ device-mapper-libs                x86_64 1.02.199-4.fc41         fedora     414.7 KiB
+ devscripts-checkbashisms          noarch 2.25.9-1.fc41           updates     52.5 KiB
+ diffutils                         x86_64 3.10-8.fc41             fedora       1.6 MiB
+ dnf-data                          noarch 4.24.0-1.fc41           updates     39.8 KiB
+ duktape                           x86_64 2.7.0-8.fc41            fedora     616.2 KiB
+ dwz                               x86_64 0.15-8.fc41             fedora     298.9 KiB
+ ed                                x86_64 1.20.2-2.fc41           fedora     146.9 KiB
+ efi-srpm-macros                   noarch 5-13.fc41               updates     40.2 KiB
+ elfutils                          x86_64 0.194-1.fc41            updates      3.0 MiB
+ elfutils-debuginfod-client        x86_64 0.194-1.fc41            updates     84.2 KiB
+ emacs-filesystem                  noarch 1:30.0-3.fc41           fedora       0.0   B
+ enchant2                          x86_64 2.8.1-3.fc41            updates    196.8 KiB
+ expat                             x86_64 2.7.2-1.fc41            updates    306.8 KiB
+ fakeroot                          x86_64 1.37.1-1.fc41           updates    155.1 KiB
+ fakeroot-libs                     x86_64 1.37.1-1.fc41           updates    132.8 KiB
+ fonts-srpm-macros                 noarch 1:2.0.5-17.fc41         fedora      55.8 KiB
+ forge-srpm-macros                 noarch 0.4.0-1.fc41            updates     38.9 KiB
+ fpc-srpm-macros                   noarch 1.3-13.fc41             fedora     144.0   B
+ gdb-minimal                       x86_64 16.3-1.fc41             updates     13.3 MiB
+ gdk-pixbuf2                       x86_64 2.42.12-9.fc41          updates      2.5 MiB
+ ghc-srpm-macros                   noarch 1.9.1-2.fc41            fedora     747.0   B
+ git-core                          x86_64 2.52.0-1.fc41           updates     24.0 MiB
+ git-core-doc                      noarch 2.52.0-1.fc41           updates     18.4 MiB
+ glibc-gconv-extra                 x86_64 2.40-28.fc41            updates      8.0 MiB
+ gnat-srpm-macros                  noarch 6-6.fc41                fedora       1.0 KiB
+ gnupg2                            x86_64 2.4.5-3.fc41            fedora       9.5 MiB
+ go-srpm-macros                    noarch 3.8.0-1.fc41            updates     61.9 KiB
+ groff-base                        x86_64 1.23.0-7.fc41           fedora       3.8 MiB
+ hiredis                           x86_64 1.2.0-3.fc41            fedora     110.1 KiB
+ hunspell                          x86_64 1.7.2-8.fc41            fedora       1.3 MiB
+ hunspell-en-GB                    noarch 0.20201207-10.fc41      fedora     543.2 KiB
+ hunspell-en-US                    noarch 0.20201207-10.fc41      fedora     557.4 KiB
+ hunspell-filesystem               x86_64 1.7.2-8.fc41            fedora       0.0   B
+ ima-evm-utils-libs                x86_64 1.6.2-2.fc41            fedora      60.8 KiB
+ jansson                           x86_64 2.13.1-10.fc41          fedora      88.3 KiB
+ json-glib                         x86_64 1.10.8-1.fc41           updates    571.1 KiB
+ kbd                               x86_64 2.6.4-4.fc41            fedora       1.5 MiB
+ kbd-legacy                        noarch 2.6.4-4.fc41            fedora     567.1 KiB
+ kbd-misc                          noarch 2.6.4-4.fc41            fedora       2.5 MiB
+ kernel-srpm-macros                noarch 1.0-24.fc41             fedora       1.9 KiB
+ kmod                              x86_64 33-1.fc41               fedora     235.5 KiB
+ less                              x86_64 679-1.fc41              updates    418.6 KiB
+ libappstream-glib                 x86_64 0.8.3-2.fc41            fedora       1.4 MiB
+ libassuan                         x86_64 2.5.7-2.fc41            fedora     163.8 KiB
+ libb2                             x86_64 0.98.1-12.fc41          fedora      42.2 KiB
+ libcbor                           x86_64 0.11.0-2.fc41           fedora      73.9 KiB
+ libcomps                          x86_64 0.1.22-1.fc41           updates    209.4 KiB
+ libdnf                            x86_64 0.75.0-1.fc41           updates      2.2 MiB
+ libedit                           x86_64 3.1-55.20251016cvs.fc41 updates    244.2 KiB
+ libfdisk                          x86_64 2.40.4-1.fc41           updates    356.4 KiB
+ libfido2                          x86_64 1.15.0-2.fc41           fedora     238.2 KiB
+ libfsverity                       x86_64 1.6-1.fc41              fedora      32.6 KiB
+ libgcrypt                         x86_64 1.11.0-3.fc41           fedora       1.5 MiB
+ libgpg-error                      x86_64 1.50-2.fc41             fedora     889.5 KiB
+ libjpeg-turbo                     x86_64 3.0.2-3.fc41            fedora     776.9 KiB
+ libksba                           x86_64 1.6.7-2.fc41            fedora     398.4 KiB
+ libpkgconf                        x86_64 2.3.0-1.fc41            fedora      78.2 KiB
+ libpng                            x86_64 2:1.6.40-4.fc41         fedora     245.8 KiB
+ libseccomp                        x86_64 2.5.5-2.fc41            fedora     173.3 KiB
+ libsecret                         x86_64 0.21.7-1.fc41           updates    573.4 KiB
+ libusb1                           x86_64 1.0.29-1.fc41           updates    170.9 KiB
+ libutempter                       x86_64 1.2.1-15.fc41           fedora      57.7 KiB
+ lua-srpm-macros                   noarch 1-14.fc41               fedora       1.3 KiB
+ mpdecimal                         x86_64 2.5.1-16.fc41           fedora     204.9 KiB
+ ncurses                           x86_64 6.5-2.20240629.fc41     fedora     627.3 KiB
+ npth                              x86_64 1.7-2.fc41              fedora      49.6 KiB
+ ocaml-srpm-macros                 noarch 10-3.fc41               fedora       1.9 KiB
+ openblas-srpm-macros              noarch 2-18.fc41               fedora     112.0   B
+ openssh                           x86_64 9.9p1-4.fc41            updates      1.4 MiB
+ openssh-clients                   x86_64 9.9p1-4.fc41            updates      2.7 MiB
+ package-notes-srpm-macros         noarch 0.5-12.fc41             fedora       1.6 KiB
+ patch                             x86_64 2.7.6-25.fc41           fedora     266.7 KiB
+ pcsc-lite                         x86_64 2.3.1-1.fc41            updates    221.4 KiB
+ pcsc-lite-libs                    x86_64 2.3.1-1.fc41            updates     68.1 KiB
+ perl-AutoLoader                   noarch 5.74-517.fc41           updates     20.5 KiB
+ perl-B                            x86_64 1.89-517.fc41           updates    498.0 KiB
+ perl-Carp                         noarch 1.54-511.fc41           fedora      46.6 KiB
+ perl-Class-Struct                 noarch 0.68-517.fc41           updates     25.4 KiB
+ perl-Data-Dumper                  x86_64 2.189-512.fc41          fedora     111.7 KiB
+ perl-Digest                       noarch 1.20-511.fc41           fedora      35.3 KiB
+ perl-Digest-MD5                   x86_64 2.59-5.fc41             fedora      59.8 KiB
+ perl-DynaLoader                   x86_64 1.56-517.fc41           updates     32.1 KiB
+ perl-Encode                       x86_64 4:3.21-511.fc41         fedora       4.7 MiB
+ perl-Errno                        x86_64 1.38-517.fc41           updates      8.3 KiB
+ perl-Error                        noarch 1:0.17029-16.fc41       fedora      77.3 KiB
+ perl-Exporter                     noarch 5.78-511.fc41           fedora      54.3 KiB
+ perl-Fcntl                        x86_64 1.18-517.fc41           updates     49.0 KiB
+ perl-File-Basename                noarch 2.86-517.fc41           updates     14.0 KiB
+ perl-File-Path                    noarch 2.18-511.fc41           fedora      63.5 KiB
+ perl-File-Temp                    noarch 1:0.231.100-511.fc41    fedora     162.3 KiB
+ perl-File-stat                    noarch 1.14-517.fc41           updates     12.5 KiB
+ perl-FileHandle                   noarch 2.05-517.fc41           updates      9.3 KiB
+ perl-Getopt-Long                  noarch 1:2.58-2.fc41           fedora     144.5 KiB
+ perl-Getopt-Std                   noarch 1.14-517.fc41           updates     11.2 KiB
+ perl-Git                          noarch 2.52.0-1.fc41           updates     64.4 KiB
+ perl-HTTP-Tiny                    noarch 0.090-1.fc41            updates    154.4 KiB
+ perl-IO                           x86_64 1.55-517.fc41           updates    151.1 KiB
+ perl-IO-Socket-IP                 noarch 0.43-1.fc41             updates    100.3 KiB
+ perl-IO-Socket-SSL                noarch 2.089-1.fc41            fedora     703.3 KiB
+ perl-IPC-Open3                    noarch 1.22-517.fc41           updates     22.5 KiB
+ perl-MIME-Base32                  noarch 1.303-21.fc41           fedora      30.7 KiB
+ perl-MIME-Base64                  x86_64 3.16-511.fc41           fedora      46.1 KiB
+ perl-Net-SSLeay                   x86_64 1.94-7.fc41             fedora       1.3 MiB
+ perl-POSIX                        x86_64 2.20-517.fc41           updates    235.1 KiB
+ perl-PathTools                    x86_64 3.91-512.fc41           updates    184.1 KiB
+ perl-Pod-Escapes                  noarch 1:1.07-511.fc41         fedora      24.9 KiB
+ perl-Pod-Perldoc                  noarch 3.28.01-512.fc41        fedora     163.7 KiB
+ perl-Pod-Simple                   noarch 1:3.45-511.fc41         fedora     560.9 KiB
+ perl-Pod-Usage                    noarch 4:2.03-511.fc41         fedora      84.8 KiB
+ perl-Scalar-List-Utils            x86_64 5:1.68-1.fc41           updates    148.9 KiB
+ perl-SelectSaver                  noarch 1.02-517.fc41           updates      2.2 KiB
+ perl-Socket                       x86_64 4:2.038-511.fc41        fedora     124.0 KiB
+ perl-Storable                     x86_64 1:3.32-511.fc41         fedora     232.4 KiB
+ perl-Symbol                       noarch 1.09-517.fc41           updates      6.8 KiB
+ perl-Term-ANSIColor               noarch 5.01-512.fc41           fedora      97.5 KiB
+ perl-Term-Cap                     noarch 1.18-511.fc41           fedora      29.3 KiB
+ perl-TermReadKey                  x86_64 2.38-23.fc41            fedora      64.1 KiB
+ perl-Text-ParseWords              noarch 3.31-511.fc41           fedora      13.6 KiB
+ perl-Text-Tabs+Wrap               noarch 2024.001-511.fc41       fedora      22.6 KiB
+ perl-Time-Local                   noarch 2:1.350-511.fc41        fedora      69.0 KiB
+ perl-URI                          noarch 5.30-1.fc41             fedora     256.9 KiB
+ perl-base                         noarch 2.27-517.fc41           updates     12.5 KiB
+ perl-constant                     noarch 1.33-512.fc41           fedora      26.2 KiB
+ perl-if                           noarch 0.61.000-517.fc41       updates      5.8 KiB
+ perl-interpreter                  x86_64 4:5.40.3-517.fc41       updates    122.5 KiB
+ perl-lib                          x86_64 0.65-517.fc41           updates      8.5 KiB
+ perl-libnet                       noarch 3.15-512.fc41           fedora     289.4 KiB
+ perl-libs                         x86_64 4:5.40.3-517.fc41       updates      9.8 MiB
+ perl-locale                       noarch 1.12-517.fc41           updates      6.5 KiB
+ perl-mro                          x86_64 1.29-517.fc41           updates     45.6 KiB
+ perl-overload                     noarch 1.37-517.fc41           updates     71.5 KiB
+ perl-overloading                  noarch 0.02-517.fc41           updates      4.8 KiB
+ perl-parent                       noarch 1:0.242-1.fc41          fedora      10.0 KiB
+ perl-podlators                    noarch 1:6.0.2-2.fc41          fedora     317.5 KiB
+ perl-srpm-macros                  noarch 1-56.fc41               fedora     861.0   B
+ perl-vars                         noarch 1.05-517.fc41           updates      3.9 KiB
+ pkgconf                           x86_64 2.3.0-1.fc41            fedora      88.6 KiB
+ pkgconf-m4                        noarch 2.3.0-1.fc41            fedora      14.4 KiB
+ pkgconf-pkg-config                x86_64 2.3.0-1.fc41            fedora     989.0   B
+ polkit                            x86_64 125-1.fc41.2            updates    479.6 KiB
+ polkit-libs                       x86_64 125-1.fc41.2            updates    208.0 KiB
+ protobuf-c                        x86_64 1.5.0-4.fc41            fedora      54.0 KiB
+ pyproject-srpm-macros             noarch 1.18.5-1.fc41           updates      1.9 KiB
+ python-pip-wheel                  noarch 24.2-3.fc41             updates      1.2 MiB
+ python-srpm-macros                noarch 3.13-5.fc41             updates     51.0 KiB
+ python3                           x86_64 3.13.9-1.fc41           updates     32.8 KiB
+ python3-argcomplete               noarch 3.6.2-2.fc41            updates    316.9 KiB
+ python3-charset-normalizer        noarch 3.3.2-5.fc41            fedora     314.8 KiB
+ python3-construct                 noarch 2.10.70-5.fc41          fedora       1.0 MiB
+ python3-dateutil                  noarch 1:2.8.2-16.fc41         fedora     879.2 KiB
+ python3-dbus                      x86_64 1.3.2-8.fc41            fedora     520.7 KiB
+ python3-distro                    noarch 1.9.0-5.fc41            fedora     198.7 KiB
+ python3-dnf                       noarch 4.24.0-1.fc41           updates      2.7 MiB
+ python3-dnf-plugins-core          noarch 4.10.1-1.fc41           updates      1.2 MiB
+ python3-enchant                   noarch 3.2.2-14.fc41           fedora     371.5 KiB
+ python3-file-magic                noarch 5.45-7.fc41             fedora      28.7 KiB
+ python3-hawkey                    x86_64 0.75.0-1.fc41           updates    306.4 KiB
+ python3-idna                      noarch 3.7-4.fc41              fedora     595.8 KiB
+ python3-libcomps                  x86_64 0.1.22-1.fc41           updates    143.4 KiB
+ python3-libdnf                    x86_64 0.75.0-1.fc41           updates      3.8 MiB
+ python3-libs                      x86_64 3.13.9-1.fc41           updates     40.6 MiB
+ python3-packaging                 noarch 24.2-3.fc41             updates    558.3 KiB
+ python3-progressbar2              noarch 3.53.2-13.fc41          fedora     258.5 KiB
+ python3-pybeam                    noarch 0.8-2.fc41              fedora      44.5 KiB
+ python3-pysocks                   noarch 1.7.1-25.fc41           fedora     101.5 KiB
+ python3-pyxdg                     noarch 0.27-13.fc41            fedora     438.4 KiB
+ python3-requests                  noarch 2.32.4-1.fc41           updates    476.5 KiB
+ python3-rpm                       x86_64 4.20.1-1.fc41           updates    175.3 KiB
+ python3-rpmautospec-core          noarch 0.1.5-2.fc41            fedora      10.7 KiB
+ python3-six                       noarch 1.16.0-23.fc41          fedora     118.3 KiB
+ python3-systemd                   x86_64 235-11.fc41             fedora     356.5 KiB
+ python3-tomli-w                   noarch 1.0.0-14.fc41           fedora      28.3 KiB
+ python3-typing-extensions         noarch 4.12.2-3.fc41           fedora     464.5 KiB
+ python3-urllib3                   noarch 1.26.20-1.fc41          fedora       1.0 MiB
+ python3-utils                     noarch 3.7.0-6.fc41            fedora     172.3 KiB
+ python3-zstandard                 x86_64 0.23.0-1.fc41           fedora       2.0 MiB
+ qt5-srpm-macros                   noarch 5.15.17-1.fc41          updates    500.0   B
+ qt6-srpm-macros                   noarch 6.8.3-1.fc41            updates    456.0   B
+ redhat-rpm-config                 noarch 294-1.fc41              updates    183.6 KiB
+ rpm-sign-libs                     x86_64 4.20.1-1.fc41           updates     39.4 KiB
+ rpmlint-fedora-license-data       noarch 1.73-1.fc41             updates     23.8 KiB
+ rust-srpm-macros                  noarch 26.4-1.fc41             updates      4.8 KiB
+ shared-mime-info                  x86_64 2.3-6.fc41              fedora       5.2 MiB
+ systemd                           x86_64 256.17-1.fc41           updates     16.4 MiB
+ systemd-pam                       x86_64 256.17-1.fc41           updates      1.1 MiB
+ systemd-rpm-macros                noarch 256.17-1.fc41           updates     10.7 KiB
+ tpm2-tss                          x86_64 4.1.3-3.fc41            fedora       1.6 MiB
+ unbound-libs                      x86_64 1.24.1-1.fc41           updates      1.5 MiB
+ unzip                             x86_64 6.0-64.fc41             fedora     386.8 KiB
+ util-linux                        x86_64 2.40.4-1.fc41           updates      3.6 MiB
+ xkeyboard-config                  noarch 2.42-2.fc41             fedora       6.5 MiB
+ xxhash-libs                       x86_64 0.8.3-1.fc41            updates     88.5 KiB
+ zig-srpm-macros                   noarch 1-3.fc41                fedora       1.1 KiB
+ zip                               x86_64 3.0-41.fc41             fedora     703.2 KiB
+Installing weak dependencies:
+ cryptsetup-libs                   x86_64 2.8.1-1.fc41            updates      2.6 MiB
+ gnupg2-smime                      x86_64 2.4.5-3.fc41            fedora     577.9 KiB
+ hunspell-en                       noarch 0.20201207-10.fc41      fedora       1.1 MiB
+ kmod-libs                         x86_64 33-1.fc41               fedora     147.2 KiB
+ libbpf                            x86_64 2:1.4.7-1.fc41          updates    402.5 KiB
+ libxkbcommon                      x86_64 1.7.0-4.fc41            fedora     336.4 KiB
+ pcsc-lite-ccid                    x86_64 1.6.1-2.fc41            fedora     404.2 KiB
+ perl-NDBM_File                    x86_64 1.17-517.fc41           updates     32.5 KiB
+ pinentry                          x86_64 1.3.1-2.fc41            fedora     258.0 KiB
+ polkit-pkla-compat                x86_64 0.1-29.fc41             fedora      93.8 KiB
+ python-unversioned-command        noarch 3.13.9-1.fc41           updates     23.0   B
+ python3-rpmautospec               noarch 0.8.1-11.fc41           updates    418.9 KiB
+ python3-unbound                   x86_64 1.24.1-1.fc41           updates    528.6 KiB
+ python3-urllib3+socks             noarch 1.26.20-1.fc41          fedora      50.1 KiB
+ qrencode-libs                     x86_64 4.1.1-8.fc41            fedora     160.9 KiB
+ rpm-plugin-systemd-inhibit        x86_64 4.20.1-1.fc41           updates     16.2 KiB
+ systemd-networkd                  x86_64 256.17-1.fc41           updates      2.1 MiB
+ systemd-resolved                  x86_64 256.17-1.fc41           updates    671.2 KiB
+ systemd-udev                      x86_64 256.17-1.fc41           updates     12.1 MiB
+ unbound-anchor                    x86_64 1.24.1-1.fc41           updates     57.8 KiB
+
+Transaction Summary:
+ Installing:       233 packages
+
+Total size of inbound packages is 76 MiB. Need to download 76 MiB.
+After this operation, 287 MiB extra will be used (install 287 MiB, remove 0 B).
+[  1/233] file-0:5.45-7.fc41.x86_64     100% |  32.0 KiB/s |  49.1 KiB |  00m02s
+[  2/233] emacs-filesystem-1:30.0-3.fc4 100% |  27.5 KiB/s |   7.1 KiB |  00m00s
+[  3/233] diffutils-0:3.10-8.fc41.x86_6 100% | 144.4 KiB/s | 405.4 KiB |  00m03s
+[  4/233] python3-progressbar2-0:3.53.2 100% |  48.6 KiB/s |  72.2 KiB |  00m01s
+[  5/233] python3-six-0:1.16.0-23.fc41. 100% |  60.6 KiB/s |  41.2 KiB |  00m01s
+[  6/233] python3-utils-0:3.7.0-6.fc41. 100% | 134.4 KiB/s |  70.6 KiB |  00m01s
+[  7/233] python3-typing-extensions-0:4 100% | 132.9 KiB/s |  93.8 KiB |  00m01s
+[  8/233] rpmdevtools-0:9.6-8.fc41.noar 100% |  22.3 KiB/s |  94.2 KiB |  00m04s
+[  9/233] git-0:2.52.0-1.fc41.x86_64    100% |  45.7 KiB/s |  40.5 KiB |  00m01s
+[ 10/233] perl-Git-0:2.52.0-1.fc41.noar 100% |  52.0 KiB/s |  37.6 KiB |  00m01s
+[ 11/233] perl-Getopt-Long-1:2.58-2.fc4 100% | 112.3 KiB/s |  63.9 KiB |  00m01s
+[ 12/233] perl-TermReadKey-0:2.38-23.fc 100% |  90.2 KiB/s |  35.6 KiB |  00m00s
+[ 13/233] perl-Error-1:0.17029-16.fc41. 100% |  76.2 KiB/s |  40.6 KiB |  00m01s
+[ 14/233] perl-Exporter-0:5.78-511.fc41 100% |  27.0 KiB/s |  30.9 KiB |  00m01s
+[ 15/233] perl-constant-0:1.33-512.fc41 100% |   4.7 KiB/s |  23.0 KiB |  00m05s
+[ 16/233] git-core-doc-0:2.52.0-1.fc41. 100% | 209.1 KiB/s |   3.1 MiB |  00m15s
+[ 17/233] perl-Pod-Usage-4:2.03-511.fc4 100% |   2.3 KiB/s |  40.0 KiB |  00m17s
+[ 18/233] perl-Text-ParseWords-0:3.31-5 100% |   1.5 KiB/s |  16.6 KiB |  00m11s
+[ 19/233] perl-Carp-0:1.54-511.fc41.noa 100% |  63.9 KiB/s |  28.9 KiB |  00m00s
+[ 20/233] perl-Pod-Perldoc-0:3.28.01-51 100% |  37.6 KiB/s |  86.1 KiB |  00m02s
+[ 21/233] perl-podlators-1:6.0.2-2.fc41 100% |  43.2 KiB/s | 128.9 KiB |  00m03s
+[ 22/233] git-core-0:2.52.0-1.fc41.x86_ 100% | 168.9 KiB/s |   5.1 MiB |  00m31s
+>>> Curl error (56): Failure when receiving data from the peer for https://ftp-s
+[ 23/233] groff-base-0:1.23.0-7.fc41.x8 100% | 183.6 KiB/s |   1.1 MiB |  00m06s
+[ 24/233] perl-File-Temp-1:0.231.100-51 100% |  11.3 KiB/s |  59.1 KiB |  00m05s
+[ 25/233] perl-Pod-Simple-1:3.45-511.fc 100% |  51.8 KiB/s | 219.0 KiB |  00m04s
+[ 26/233] perl-parent-1:0.242-1.fc41.no 100% |  29.9 KiB/s |  15.0 KiB |  00m01s
+[ 27/233] perl-Term-ANSIColor-0:5.01-51 100% |  75.8 KiB/s |  47.7 KiB |  00m01s
+[ 28/233] perl-Term-Cap-0:1.18-511.fc41 100% |  91.6 KiB/s |  22.1 KiB |  00m00s
+[ 29/233] perl-File-Path-0:2.18-511.fc4 100% | 120.3 KiB/s |  35.3 KiB |  00m00s
+[ 30/233] perl-Pod-Escapes-1:1.07-511.f 100% |  95.7 KiB/s |  19.8 KiB |  00m00s
+[ 31/233] perl-Text-Tabs+Wrap-0:2024.00 100% | 120.1 KiB/s |  21.9 KiB |  00m00s
+[ 32/233] ncurses-0:6.5-2.20240629.fc41 100% | 290.5 KiB/s | 423.8 KiB |  00m01s
+[ 33/233] dnf-plugins-core-0:4.10.1-1.f 100% |  22.3 KiB/s |  38.4 KiB |  00m02s
+[ 34/233] python3-dnf-plugins-core-0:4. 100% | 182.3 KiB/s | 313.7 KiB |  00m02s
+[ 35/233] python3-dateutil-1:2.8.2-16.f 100% |  77.9 KiB/s | 359.7 KiB |  00m05s
+[ 36/233] python3-dbus-0:1.3.2-8.fc41.x 100% |  33.8 KiB/s | 157.3 KiB |  00m05s
+[ 37/233] python3-distro-0:1.9.0-5.fc41 100% |   9.7 KiB/s |  46.6 KiB |  00m05s
+[ 38/233] python3-systemd-0:235-11.fc41 100% | 115.3 KiB/s | 106.8 KiB |  00m01s
+[ 39/233] rpm-build-0:4.20.1-1.fc41.x86 100% |  54.1 KiB/s |  81.5 KiB |  00m02s
+[ 40/233] dbus-libs-1:1.14.10-4.fc41.x8 100% |  90.8 KiB/s | 155.1 KiB |  00m02s
+[ 41/233] cpio-0:2.15-2.fc41.x86_64     100% | 119.0 KiB/s | 291.8 KiB |  00m02s
+[ 42/233] patch-0:2.7.6-25.fc41.x86_64  100% |  77.1 KiB/s | 131.0 KiB |  00m02s
+[ 43/233] unzip-0:6.0-64.fc41.x86_64    100% |  74.0 KiB/s | 184.9 KiB |  00m02s
+[ 44/233] ed-0:1.20.2-2.fc41.x86_64     100% |  41.0 KiB/s |  81.8 KiB |  00m02s
+[ 45/233] rpmlint-0:2.6.1-1.fc41.noarch 100% | 187.3 KiB/s | 347.9 KiB |  00m02s
+[ 46/233] dash-0:0.5.12-4.fc41.x86_64   100% |  47.4 KiB/s |  97.7 KiB |  00m02s
+[ 47/233] desktop-file-utils-0:0.27-2.f 100% |  38.2 KiB/s |  68.9 KiB |  00m02s
+[ 48/233] python3-enchant-0:3.2.2-14.fc 100% |  57.8 KiB/s | 102.1 KiB |  00m02s
+[ 49/233] python3-file-magic-0:5.45-7.f 100% |  25.0 KiB/s |  19.8 KiB |  00m01s
+[ 50/233] python3-pybeam-0:0.8-2.fc41.n 100% | 101.9 KiB/s |  30.8 KiB |  00m00s
+[ 51/233] python3-pyxdg-0:0.27-13.fc41. 100% | 275.9 KiB/s | 130.8 KiB |  00m00s
+[ 52/233] python3-tomli-w-0:1.0.0-14.fc 100% |  46.1 KiB/s |  21.1 KiB |  00m00s
+[ 53/233] fakeroot-0:1.37.1-1.fc41.x86_ 100% | 164.9 KiB/s | 100.1 KiB |  00m01s
+[ 54/233] python3-0:3.13.9-1.fc41.x86_6 100% |  68.3 KiB/s |  30.9 KiB |  00m00s
+[ 55/233] python3-zstandard-0:0.23.0-1. 100% | 344.1 KiB/s | 496.9 KiB |  00m01s
+[ 56/233] python3-construct-0:2.10.70-5 100% | 116.9 KiB/s | 157.3 KiB |  00m01s
+[ 57/233] libb2-0:0.98.1-12.fc41.x86_64 100% |  32.3 KiB/s |  25.7 KiB |  00m01s
+[ 58/233] mpdecimal-0:2.5.1-16.fc41.x86 100% |  82.9 KiB/s |  89.0 KiB |  00m01s
+[ 59/233] python3-libs-0:3.13.9-1.fc41. 100% | 534.8 KiB/s |   9.1 MiB |  00m18s
+[ 60/233] python3-argcomplete-0:3.6.2-2 100% |   5.8 KiB/s |  97.8 KiB |  00m17s
+[ 61/233] python3-requests-0:2.32.4-1.f 100% |   9.4 KiB/s | 158.7 KiB |  00m17s
+[ 62/233] python3-charset-normalizer-0: 100% |  40.0 KiB/s | 107.1 KiB |  00m03s
+[ 63/233] python3-idna-0:3.7-4.fc41.noa 100% |  44.4 KiB/s | 115.8 KiB |  00m03s
+[ 64/233] python3-urllib3-0:1.26.20-1.f 100% | 105.6 KiB/s | 279.4 KiB |  00m03s
+[ 65/233] python3-rpm-0:4.20.1-1.fc41.x 100% |  51.4 KiB/s |  68.5 KiB |  00m01s
+[ 66/233] enchant2-0:2.8.1-3.fc41.x86_6 100% |  63.9 KiB/s |  74.8 KiB |  00m01s
+[ 67/233] hunspell-0:1.7.2-8.fc41.x86_6 100% | 377.3 KiB/s | 477.3 KiB |  00m01s
+[ 68/233] perl-File-Basename-0:2.86-517 100% | 125.1 KiB/s |  16.8 KiB |  00m00s
+[ 69/233] perl-POSIX-0:2.20-517.fc41.x8 100% | 349.2 KiB/s |  96.7 KiB |  00m00s
+[ 70/233] perl-PathTools-0:3.91-512.fc4 100% | 263.0 KiB/s |  87.3 KiB |  00m00s
+[ 71/233] perl-interpreter-4:5.40.3-517 100% | 225.6 KiB/s |  72.0 KiB |  00m00s
+[ 72/233] hunspell-en-US-0:0.20201207-1 100% |  45.8 KiB/s | 180.9 KiB |  00m04s
+[ 73/233] hunspell-filesystem-0:1.7.2-8 100% |   2.0 KiB/s |   8.1 KiB |  00m04s
+[ 74/233] perl-libs-4:5.40.3-517.fc41.x 100% | 300.3 KiB/s |   2.3 MiB |  00m08s
+[ 75/233] perl-Errno-0:1.38-517.fc41.x8 100% |   2.5 KiB/s |  14.6 KiB |  00m06s
+[ 76/233] perl-Encode-4:3.21-511.fc41.x 100% | 187.2 KiB/s |   1.1 MiB |  00m06s
+[ 77/233] perl-MIME-Base64-0:3.16-511.f 100% |  95.7 KiB/s |  29.9 KiB |  00m00s
+[ 78/233] perl-DynaLoader-0:1.56-517.fc 100% |  74.2 KiB/s |  25.7 KiB |  00m00s
+[ 79/233] perl-Storable-1:3.32-511.fc41 100% | 155.0 KiB/s |  98.4 KiB |  00m01s
+[ 80/233] perl-vars-0:1.05-517.fc41.noa 100% |  27.1 KiB/s |  12.6 KiB |  00m00s
+[ 81/233] perl-Fcntl-0:1.18-517.fc41.x8 100% |  98.1 KiB/s |  29.4 KiB |  00m00s
+[ 82/233] perl-Socket-4:2.038-511.fc41. 100% | 129.0 KiB/s |  54.8 KiB |  00m00s
+[ 83/233] perl-IO-0:1.55-517.fc41.x86_6 100% | 187.8 KiB/s |  81.5 KiB |  00m00s
+[ 84/233] perl-Symbol-0:1.09-517.fc41.n 100% |  38.8 KiB/s |  13.8 KiB |  00m00s
+[ 85/233] perl-if-0:0.61.000-517.fc41.n 100% |  69.5 KiB/s |  13.6 KiB |  00m00s
+[ 86/233] perl-overload-0:1.37-517.fc41 100% | 154.6 KiB/s |  45.2 KiB |  00m00s
+[ 87/233] perl-HTTP-Tiny-0:0.090-1.fc41 100% | 116.6 KiB/s |  56.5 KiB |  00m00s
+[ 88/233] perl-IO-Socket-SSL-0:2.089-1. 100% | 210.5 KiB/s | 231.2 KiB |  00m01s
+[ 89/233] perl-Net-SSLeay-0:1.94-7.fc41 100% | 173.9 KiB/s | 375.7 KiB |  00m02s
+[ 90/233] perl-Time-Local-2:1.350-511.f 100% |  16.3 KiB/s |  34.5 KiB |  00m02s
+[ 91/233] perl-URI-0:5.30-1.fc41.noarch 100% |  78.2 KiB/s | 140.8 KiB |  00m02s
+[ 92/233] perl-Data-Dumper-0:2.189-512. 100% |  73.1 KiB/s |  56.3 KiB |  00m01s
+[ 93/233] perl-MIME-Base32-0:1.303-21.f 100% |  30.8 KiB/s |  20.5 KiB |  00m01s
+[ 94/233] perl-libnet-0:3.15-512.fc41.n 100% | 230.2 KiB/s | 128.5 KiB |  00m01s
+[ 95/233] perl-Digest-MD5-0:2.59-5.fc41 100% |  62.5 KiB/s |  36.0 KiB |  00m01s
+[ 96/233] perl-Digest-0:1.20-511.fc41.n 100% |  41.2 KiB/s |  24.9 KiB |  00m01s
+[ 97/233] perl-IPC-Open3-0:1.22-517.fc4 100% |  83.2 KiB/s |  21.5 KiB |  00m00s
+[ 98/233] perl-AutoLoader-0:5.74-517.fc 100% | 127.9 KiB/s |  20.8 KiB |  00m00s
+[ 99/233] perl-IO-Socket-IP-0:0.43-1.fc 100% | 221.1 KiB/s |  42.2 KiB |  00m00s
+[100/233] perl-base-0:2.27-517.fc41.noa 100% |  74.7 KiB/s |  15.8 KiB |  00m00s
+[101/233] perl-Scalar-List-Utils-5:1.68 100% | 266.9 KiB/s |  74.2 KiB |  00m00s
+[102/233] perl-Getopt-Std-0:1.14-517.fc 100% |  66.2 KiB/s |  15.3 KiB |  00m00s
+[103/233] perl-B-0:1.89-517.fc41.x86_64 100% | 193.4 KiB/s | 175.8 KiB |  00m01s
+[104/233] devscripts-checkbashisms-0:2. 100% |  35.9 KiB/s |  28.4 KiB |  00m01s
+[105/233] python3-packaging-0:24.2-3.fc 100% | 128.3 KiB/s | 153.8 KiB |  00m01s
+[106/233] rpmlint-fedora-license-data-0 100% |  68.4 KiB/s |  31.5 KiB |  00m00s
+[107/233] libappstream-glib-0:0.8.3-2.f 100% | 124.1 KiB/s | 406.2 KiB |  00m03s
+[108/233] jansson-0:2.13.1-10.fc41.x86_ 100% |  14.6 KiB/s |  44.4 KiB |  00m03s
+[109/233] dwz-0:0.15-8.fc41.x86_64      100% | 200.2 KiB/s | 138.9 KiB |  00m01s
+[110/233] binutils-0:2.43.1-14.fc41.x86 100% | 441.8 KiB/s |   6.4 MiB |  00m15s
+[111/233] debugedit-0:5.1-6.fc41.x86_64 100% |   6.5 KiB/s |  79.3 KiB |  00m12s
+[112/233] elfutils-0:0.194-1.fc41.x86_6 100% |  47.4 KiB/s | 570.3 KiB |  00m12s
+[113/233] elfutils-debuginfod-client-0: 100% |  50.9 KiB/s |  47.1 KiB |  00m01s
+[114/233] redhat-rpm-config-0:294-1.fc4 100% |  77.6 KiB/s |  79.0 KiB |  00m01s
+[115/233] ansible-srpm-macros-0:1-16.fc 100% | 105.5 KiB/s |  20.8 KiB |  00m00s
+[116/233] fonts-srpm-macros-1:2.0.5-17. 100% | 139.0 KiB/s |  27.0 KiB |  00m00s
+[117/233] fpc-srpm-macros-0:1.3-13.fc41 100% |  50.4 KiB/s |   8.0 KiB |  00m00s
+[118/233] ghc-srpm-macros-0:1.9.1-2.fc4 100% |  60.4 KiB/s |   9.1 KiB |  00m00s
+[119/233] gnat-srpm-macros-0:6-6.fc41.n 100% |  53.0 KiB/s |   9.0 KiB |  00m00s
+[120/233] kernel-srpm-macros-0:1.0-24.f 100% |  35.8 KiB/s |   9.9 KiB |  00m00s
+[121/233] lua-srpm-macros-0:1-14.fc41.n 100% |  32.6 KiB/s |   8.9 KiB |  00m00s
+[122/233] ocaml-srpm-macros-0:10-3.fc41 100% |  37.5 KiB/s |   9.2 KiB |  00m00s
+[123/233] openblas-srpm-macros-0:2-18.f 100% |  51.1 KiB/s |   7.7 KiB |  00m00s
+[124/233] package-notes-srpm-macros-0:0 100% |  39.6 KiB/s |   9.8 KiB |  00m00s
+[125/233] perl-srpm-macros-0:1-56.fc41. 100% |  32.1 KiB/s |   8.5 KiB |  00m00s
+[126/233] zig-srpm-macros-0:1-3.fc41.no 100% |  44.4 KiB/s |   8.1 KiB |  00m00s
+[127/233] zip-0:3.0-41.fc41.x86_64      100% | 299.9 KiB/s | 264.8 KiB |  00m01s
+[128/233] pkgconf-pkg-config-0:2.3.0-1. 100% |  12.1 KiB/s |  10.0 KiB |  00m01s
+[129/233] pkgconf-0:2.3.0-1.fc41.x86_64 100% |  47.2 KiB/s |  45.2 KiB |  00m01s
+[130/233] build-reproducibility-srpm-ma 100% | 104.1 KiB/s |  10.8 KiB |  00m00s
+[131/233] pkgconf-m4-0:2.3.0-1.fc41.noa 100% |  38.2 KiB/s |  14.3 KiB |  00m00s
+[132/233] libpkgconf-0:2.3.0-1.fc41.x86 100% |  74.4 KiB/s |  38.5 KiB |  00m01s
+[133/233] add-determinism-0:0.3.6-3.fc4 100% | 582.0 KiB/s | 875.9 KiB |  00m02s
+[134/233] efi-srpm-macros-0:5-13.fc41.n 100% |  15.8 KiB/s |  22.5 KiB |  00m01s
+[135/233] forge-srpm-macros-0:0.4.0-1.f 100% |  15.6 KiB/s |  19.7 KiB |  00m01s
+[136/233] go-srpm-macros-0:3.8.0-1.fc41 100% | 193.8 KiB/s |  28.3 KiB |  00m00s
+[137/233] pyproject-srpm-macros-0:1.18. 100% |  72.0 KiB/s |  13.2 KiB |  00m00s
+[138/233] qt5-srpm-macros-0:5.15.17-1.f 100% |  57.3 KiB/s |   8.7 KiB |  00m00s
+[139/233] python-srpm-macros-0:3.13-5.f 100% |  88.6 KiB/s |  22.4 KiB |  00m00s
+[140/233] qt6-srpm-macros-0:6.8.3-1.fc4 100% |  62.2 KiB/s |   9.1 KiB |  00m00s
+[141/233] rust-srpm-macros-0:26.4-1.fc4 100% |  72.6 KiB/s |  11.1 KiB |  00m00s
+[142/233] rpm-sign-libs-0:4.20.1-1.fc41 100% | 131.4 KiB/s |  26.1 KiB |  00m00s
+[143/233] ima-evm-utils-libs-0:1.6.2-2. 100% |  10.7 KiB/s |  29.5 KiB |  00m03s
+[144/233] libfsverity-0:1.6-1.fc41.x86_ 100% |   6.9 KiB/s |  18.8 KiB |  00m03s
+[145/233] gnupg2-0:2.4.5-3.fc41.x86_64  100% | 451.9 KiB/s |   2.7 MiB |  00m06s
+[146/233] libassuan-0:2.5.7-2.fc41.x86_ 100% |  20.2 KiB/s |  67.1 KiB |  00m03s
+[147/233] libgcrypt-0:1.11.0-3.fc41.x86 100% | 126.9 KiB/s | 578.5 KiB |  00m05s
+[148/233] libgpg-error-0:1.50-2.fc41.x8 100% | 147.5 KiB/s | 237.5 KiB |  00m02s
+[149/233] libksba-0:1.6.7-2.fc41.x86_64 100% |  88.2 KiB/s | 159.7 KiB |  00m02s
+[150/233] npth-0:1.7-2.fc41.x86_64      100% |  41.0 KiB/s |  25.2 KiB |  00m01s
+[151/233] expat-0:2.7.2-1.fc41.x86_64   100% | 163.2 KiB/s | 119.3 KiB |  00m01s
+[152/233] tpm2-tss-0:4.1.3-3.fc41.x86_6 100% | 150.6 KiB/s | 411.5 KiB |  00m03s
+[153/233] python-pip-wheel-0:24.2-3.fc4 100% | 383.1 KiB/s |   1.2 MiB |  00m03s
+[154/233] python3-dnf-0:4.24.0-1.fc41.n 100% | 180.3 KiB/s | 631.6 KiB |  00m04s
+[155/233] dnf-data-0:4.24.0-1.fc41.noar 100% |  20.5 KiB/s |  37.5 KiB |  00m02s
+[156/233] python3-hawkey-0:0.75.0-1.fc4 100% |  77.9 KiB/s | 103.3 KiB |  00m01s
+[157/233] python3-libdnf-0:0.75.0-1.fc4 100% | 511.4 KiB/s | 846.9 KiB |  00m02s
+[158/233] libdnf-0:0.75.0-1.fc41.x86_64 100% | 244.5 KiB/s | 708.4 KiB |  00m03s
+[159/233] python3-libcomps-0:0.1.22-1.f 100% |  17.2 KiB/s |  47.5 KiB |  00m03s
+[160/233] perl-overloading-0:0.02-517.f 100% |  23.0 KiB/s |  12.5 KiB |  00m01s
+[161/233] perl-mro-0:1.29-517.fc41.x86_ 100% |  37.3 KiB/s |  29.5 KiB |  00m01s
+[162/233] libcomps-0:0.1.22-1.fc41.x86_ 100% |  34.6 KiB/s |  76.5 KiB |  00m02s
+[163/233] perl-locale-0:1.12-517.fc41.n 100% |  54.7 KiB/s |  13.2 KiB |  00m00s
+[164/233] perl-File-stat-0:1.14-517.fc4 100% |  74.7 KiB/s |  16.7 KiB |  00m00s
+[165/233] perl-SelectSaver-0:1.02-517.f 100% |  70.4 KiB/s |  11.3 KiB |  00m00s
+[166/233] perl-Class-Struct-0:0.68-517. 100% | 146.5 KiB/s |  21.7 KiB |  00m00s
+[167/233] less-0:679-1.fc41.x86_64      100% | 243.5 KiB/s | 195.0 KiB |  00m01s
+[168/233] libfido2-0:1.15.0-2.fc41.x86_ 100% |  32.7 KiB/s |  98.1 KiB |  00m03s
+[169/233] openssh-clients-0:9.9p1-4.fc4 100% | 118.5 KiB/s | 759.1 KiB |  00m06s
+[170/233] libcbor-0:0.11.0-2.fc41.x86_6 100% |  12.3 KiB/s |  33.1 KiB |  00m03s
+[171/233] openssh-0:9.9p1-4.fc41.x86_64 100% |  47.7 KiB/s | 350.2 KiB |  00m07s
+[172/233] perl-lib-0:0.65-517.fc41.x86_ 100% |  14.7 KiB/s |  14.6 KiB |  00m01s
+[173/233] fakeroot-libs-0:1.37.1-1.fc41 100% |  35.1 KiB/s |  39.0 KiB |  00m01s
+[174/233] libutempter-0:1.2.1-15.fc41.x 100% |  32.8 KiB/s |  26.6 KiB |  00m01s
+[175/233] util-linux-0:2.40.4-1.fc41.x8 100% | 226.8 KiB/s |   1.1 MiB |  00m05s
+[176/233] perl-FileHandle-0:2.05-517.fc 100% |   3.2 KiB/s |  15.1 KiB |  00m05s
+[177/233] libjpeg-turbo-0:3.0.2-3.fc41. 100% | 118.5 KiB/s | 227.3 KiB |  00m02s
+[178/233] libpng-2:1.6.40-4.fc41.x86_64 100% |  45.3 KiB/s | 120.3 KiB |  00m03s
+[179/233] gdk-pixbuf2-0:2.42.12-9.fc41. 100% |  69.4 KiB/s | 488.0 KiB |  00m07s
+[180/233] json-glib-0:1.10.8-1.fc41.x86 100% | 150.7 KiB/s | 163.2 KiB |  00m01s
+[181/233] libfdisk-0:2.40.4-1.fc41.x86_ 100% | 110.7 KiB/s | 152.5 KiB |  00m01s
+[182/233] shared-mime-info-0:2.3-6.fc41 100% | 147.8 KiB/s | 390.6 KiB |  00m03s
+[183/233] libedit-0:3.1-55.20251016cvs. 100% | 111.5 KiB/s | 105.1 KiB |  00m01s
+[184/233] gdb-minimal-0:16.3-1.fc41.x86 100% | 261.1 KiB/s |   4.4 MiB |  00m17s
+[185/233] xxhash-libs-0:0.8.3-1.fc41.x8 100% |   2.1 KiB/s |  35.9 KiB |  00m17s
+[186/233] hunspell-en-0:0.20201207-10.f 100% |  97.6 KiB/s | 189.8 KiB |  00m02s
+[187/233] hunspell-en-GB-0:0.20201207-1 100% |  79.4 KiB/s | 225.6 KiB |  00m03s
+[188/233] python3-rpmautospec-core-0:0. 100% |  41.7 KiB/s |  15.0 KiB |  00m00s
+[189/233] python-unversioned-command-0: 100% |  18.2 KiB/s |  13.0 KiB |  00m01s
+[190/233] python3-urllib3+socks-0:1.26. 100% |  29.4 KiB/s |  10.1 KiB |  00m00s
+[191/233] python3-rpmautospec-0:0.8.1-1 100% |  68.5 KiB/s | 177.4 KiB |  00m03s
+>>> Curl error (55): Failed sending data to the peer for https://ftp-stud.hs-ess
+[192/233] python3-pysocks-0:1.7.1-25.fc 100% |  86.4 KiB/s |  39.5 KiB |  00m00s
+[193/233] perl-NDBM_File-0:1.17-517.fc4 100% |  76.1 KiB/s |  22.4 KiB |  00m00s
+[194/233] pinentry-0:1.3.1-2.fc41.x86_6 100% | 160.8 KiB/s | 111.0 KiB |  00m01s
+[195/233] pcsc-lite-ccid-0:1.6.1-2.fc41 100% | 103.1 KiB/s | 125.9 KiB |  00m01s
+[196/233] python3-unbound-0:1.24.1-1.fc 100% |  83.6 KiB/s | 117.5 KiB |  00m01s
+[197/233] gnupg2-smime-0:2.4.5-3.fc41.x 100% | 124.4 KiB/s | 259.6 KiB |  00m02s
+[198/233] hiredis-0:1.2.0-3.fc41.x86_64 100% |  89.6 KiB/s |  49.9 KiB |  00m01s
+[199/233] protobuf-c-0:1.5.0-4.fc41.x86 100% |  73.1 KiB/s |  32.4 KiB |  00m00s
+[200/233] unbound-libs-0:1.24.1-1.fc41. 100% | 155.3 KiB/s | 561.1 KiB |  00m04s
+[201/233] glibc-gconv-extra-0:2.40-28.f 100% |  60.1 KiB/s |   1.6 MiB |  00m28s
+>>> Curl error (56): Failure when receiving data from the peer for https://ftp-s
+[202/233] libsecret-0:0.21.7-1.fc41.x86 100% |  74.6 KiB/s | 194.2 KiB |  00m03s
+[203/233] pcsc-lite-0:2.3.1-1.fc41.x86_ 100% | 147.6 KiB/s |  97.0 KiB |  00m01s
+[204/233] libusb1-0:1.0.29-1.fc41.x86_6 100% |  75.2 KiB/s |  77.8 KiB |  00m01s
+[205/233] systemd-rpm-macros-0:256.17-1 100% |  81.4 KiB/s |  30.7 KiB |  00m00s
+[206/233] dbus-1:1.14.10-4.fc41.x86_64  100% |  11.3 KiB/s |   7.9 KiB |  00m01s
+[207/233] libseccomp-0:2.5.5-2.fc41.x86 100% |  83.1 KiB/s |  70.2 KiB |  00m01s
+[208/233] dbus-broker-0:36-5.fc41.x86_6 100% | 122.8 KiB/s | 171.2 KiB |  00m01s
+[209/233] dbus-common-1:1.14.10-4.fc41. 100% |  22.5 KiB/s |  14.7 KiB |  00m01s
+[210/233] systemd-pam-0:256.17-1.fc41.x 100% |  96.7 KiB/s | 396.2 KiB |  00m04s
+[211/233] pcsc-lite-libs-0:2.3.1-1.fc41 100% |  38.5 KiB/s |  32.3 KiB |  00m01s
+[212/233] polkit-libs-0:125-1.fc41.2.x8 100% |  61.1 KiB/s |  67.4 KiB |  00m01s
+[213/233] polkit-0:125-1.fc41.2.x86_64  100% |  68.8 KiB/s | 159.8 KiB |  00m02s
+[214/233] duktape-0:2.7.0-8.fc41.x86_64 100% | 124.1 KiB/s | 169.7 KiB |  00m01s
+[215/233] rpm-plugin-systemd-inhibit-0: 100% |  28.8 KiB/s |  19.4 KiB |  00m01s
+[216/233] unbound-anchor-0:1.24.1-1.fc4 100% |  53.0 KiB/s |  37.5 KiB |  00m01s
+[217/233] libxkbcommon-0:1.7.0-4.fc41.x 100% |  37.3 KiB/s | 143.3 KiB |  00m04s
+[218/233] libbpf-2:1.4.7-1.fc41.x86_64  100% | 123.9 KiB/s | 179.6 KiB |  00m01s
+[219/233] xkeyboard-config-0:2.42-2.fc4 100% |  96.0 KiB/s | 972.3 KiB |  00m10s
+[220/233] kmod-libs-0:33-1.fc41.x86_64  100% |  10.9 KiB/s |  69.9 KiB |  00m06s
+[221/233] cryptsetup-libs-0:2.8.1-1.fc4 100% | 205.5 KiB/s | 574.6 KiB |  00m03s
+[222/233] device-mapper-libs-0:1.02.199 100% |  74.4 KiB/s | 177.1 KiB |  00m02s
+[223/233] device-mapper-0:1.02.199-4.fc 100% | 104.0 KiB/s | 136.8 KiB |  00m01s
+[224/233] qrencode-libs-0:4.1.1-8.fc41. 100% |  61.1 KiB/s |  61.7 KiB |  00m01s
+[225/233] systemd-networkd-0:256.17-1.f 100% | 164.4 KiB/s | 718.5 KiB |  00m04s
+[226/233] systemd-resolved-0:256.17-1.f 100% |  60.9 KiB/s | 309.0 KiB |  00m05s
+[227/233] polkit-pkla-compat-0:0.1-29.f 100% |  11.9 KiB/s |  44.3 KiB |  00m04s
+[228/233] systemd-udev-0:256.17-1.fc41. 100% | 300.7 KiB/s |   2.4 MiB |  00m08s
+[229/233] kbd-0:2.6.4-4.fc41.x86_64     100% |  73.2 KiB/s | 414.7 KiB |  00m06s
+[230/233] kmod-0:33-1.fc41.x86_64       100% | 162.7 KiB/s | 123.0 KiB |  00m01s
+[231/233] systemd-0:256.17-1.fc41.x86_6 100% | 152.5 KiB/s |   5.5 MiB |  00m37s
+[232/233] kbd-legacy-0:2.6.4-4.fc41.noa 100% | 265.3 KiB/s | 573.6 KiB |  00m02s
+[233/233] kbd-misc-0:2.6.4-4.fc41.noarc 100% | 253.0 KiB/s |   1.7 MiB |  00m07s
+--------------------------------------------------------------------------------
+[233/233] Total                         100% | 360.0 KiB/s |  76.3 MiB |  03m37s
+Running transaction
+[  1/235] Verify package files          100% | 899.0   B/s | 233.0   B |  00m00s
+[  2/235] Prepare transaction           100% |   1.7 KiB/s | 233.0   B |  00m00s
+[  3/235] Installing expat-0:2.7.2-1.fc 100% |  50.3 MiB/s | 308.9 KiB |  00m00s
+[  4/235] Installing libgpg-error-0:1.5 100% | 174.9 MiB/s | 895.4 KiB |  00m00s
+[  5/235] Installing libassuan-0:2.5.7- 100% |  80.9 MiB/s | 165.6 KiB |  00m00s
+[  6/235] Installing polkit-libs-0:125- 100% |  68.3 MiB/s | 209.8 KiB |  00m00s
+[  7/235] Installing libfdisk-0:2.40.4- 100% | 116.3 MiB/s | 357.4 KiB |  00m00s
+[  8/235] Installing elfutils-debuginfo 100% |  28.2 MiB/s |  86.5 KiB |  00m00s
+[  9/235] Installing hunspell-filesyste 100% | 378.9 KiB/s | 388.0   B |  00m00s
+[ 10/235] Installing file-0:5.45-7.fc41 100% |  51.3 MiB/s | 105.0 KiB |  00m00s
+[ 11/235] Installing hunspell-en-US-0:0 100% | 181.7 MiB/s | 558.1 KiB |  00m00s
+[ 12/235] Installing elfutils-0:0.194-1 100% | 175.8 MiB/s |   3.0 MiB |  00m00s
+[ 13/235] Installing libgcrypt-0:1.11.0 100% | 192.8 MiB/s |   1.5 MiB |  00m00s
+[ 14/235] Installing libksba-0:1.6.7-2. 100% | 130.5 MiB/s | 401.0 KiB |  00m00s
+[ 15/235] Installing protobuf-c-0:1.5.0 100% |  54.2 MiB/s |  55.5 KiB |  00m00s
+[ 16/235] Installing hiredis-0:1.2.0-3. 100% |  54.6 MiB/s | 111.8 KiB |  00m00s
+[ 17/235] Installing libdnf-0:0.75.0-1. 100% |  36.0 MiB/s |   2.2 MiB |  00m00s
+>>> Running %pre scriptlet: tpm2-tss-0:4.1.3-3.fc41.x86_64                      
+>>> Finished %pre scriptlet: tpm2-tss-0:4.1.3-3.fc41.x86_64                     
+>>> Scriptlet output:                                                           
+>>> useradd: Warning: missing or non-executable shell '/usr/sbin/nologin'       
+>>>                                                                             
+[ 18/235] Installing tpm2-tss-0:4.1.3-3 100% | 105.4 MiB/s |   1.6 MiB |  00m00s
+[ 19/235] Installing npth-0:1.7-2.fc41. 100% |  16.5 MiB/s |  50.7 KiB |  00m00s
+[ 20/235] Installing gnupg2-0:2.4.5-3.f 100% | 367.0 MiB/s |   9.5 MiB |  00m00s
+[ 21/235] Installing dwz-0:0.15-8.fc41. 100% | 146.6 MiB/s | 300.3 KiB |  00m00s
+[ 22/235] Installing unzip-0:6.0-64.fc4 100% | 190.6 MiB/s | 390.3 KiB |  00m00s
+[ 23/235] Installing dbus-libs-1:1.14.1 100% | 361.4 MiB/s | 370.0 KiB |  00m00s
+[ 24/235] Installing emacs-filesystem-1 100% |   0.0   B/s | 544.0   B |  00m00s
+[ 25/235] Installing diffutils-0:3.10-8 100% | 397.6 MiB/s |   1.6 MiB |  00m00s
+[ 26/235] Installing desktop-file-utils 100% | 114.3 MiB/s | 234.2 KiB |  00m00s
+[ 27/235] Installing zip-0:3.0-41.fc41. 100% | 345.2 MiB/s | 707.1 KiB |  00m00s
+[ 28/235] Installing ima-evm-utils-libs 100% |  60.6 MiB/s |  62.1 KiB |  00m00s
+[ 29/235] Installing hunspell-0:1.7.2-8 100% | 338.6 MiB/s |   1.4 MiB |  00m00s
+[ 30/235] Installing enchant2-0:2.8.1-3 100% |  39.2 MiB/s | 200.5 KiB |  00m00s
+[ 31/235] Installing hunspell-en-GB-0:0 100% | 106.2 MiB/s | 543.9 KiB |  00m00s
+[ 32/235] Installing libcomps-0:0.1.22- 100% |  41.1 MiB/s | 210.7 KiB |  00m00s
+[ 33/235] Installing kbd-misc-0:2.6.4-4 100% |  40.3 MiB/s |   2.6 MiB |  00m00s
+[ 34/235] Installing kbd-legacy-0:2.6.4 100% |  19.4 MiB/s | 616.8 KiB |  00m00s
+[ 35/235] Installing kbd-0:2.6.4-4.fc41 100% | 104.1 MiB/s |   1.6 MiB |  00m00s
+[ 36/235] Installing kmod-libs-0:33-1.f 100% |  72.4 MiB/s | 148.3 KiB |  00m00s
+[ 37/235] Installing libbpf-2:1.4.7-1.f 100% | 131.3 MiB/s | 403.4 KiB |  00m00s
+[ 38/235] Installing xkeyboard-config-0 100% | 297.3 MiB/s |   6.5 MiB |  00m00s
+[ 39/235] Installing duktape-0:2.7.0-8. 100% | 201.2 MiB/s | 618.2 KiB |  00m00s
+[ 40/235] Installing pcsc-lite-libs-0:2 100% |  67.9 MiB/s |  69.5 KiB |  00m00s
+[ 41/235] Installing dbus-common-1:1.14 100% | 315.1 KiB/s |  13.6 KiB |  00m00s
+[ 42/235] Installing dbus-broker-0:36-5 100% |  22.4 MiB/s | 389.2 KiB |  00m00s
+[ 43/235] Installing dbus-1:1.14.10-4.f 100% | 121.1 KiB/s | 124.0   B |  00m00s
+[ 44/235] Installing libseccomp-0:2.5.5 100% |  57.0 MiB/s | 175.2 KiB |  00m00s
+[ 45/235] Installing libusb1-0:1.0.29-1 100% |  33.7 MiB/s | 172.6 KiB |  00m00s
+[ 46/235] Installing libsecret-0:0.21.7 100% |  44.0 MiB/s | 585.8 KiB |  00m00s
+[ 47/235] Installing xxhash-libs-0:0.8. 100% |  87.8 MiB/s |  89.9 KiB |  00m00s
+[ 48/235] Installing gdb-minimal-0:16.3 100% | 255.0 MiB/s |  13.3 MiB |  00m00s
+[ 49/235] Installing libedit-0:3.1-55.2 100% |  60.0 MiB/s | 245.9 KiB |  00m00s
+[ 50/235] Installing json-glib-0:1.10.8 100% |  81.4 MiB/s | 583.2 KiB |  00m00s
+[ 51/235] Installing shared-mime-info-0 100% |  91.3 MiB/s |   2.6 MiB |  00m00s
+[ 52/235] Installing libpng-2:1.6.40-4. 100% | 120.6 MiB/s | 247.1 KiB |  00m00s
+[ 53/235] Installing libjpeg-turbo-0:3. 100% | 253.5 MiB/s | 778.7 KiB |  00m00s
+[ 54/235] Installing gdk-pixbuf2-0:2.42 100% | 421.0 MiB/s |   2.5 MiB |  00m00s
+[ 55/235] Installing libappstream-glib- 100% |  61.6 MiB/s |   1.4 MiB |  00m00s
+[ 56/235] Installing libutempter-0:1.2. 100% |  19.4 MiB/s |  59.7 KiB |  00m00s
+[ 57/235] Installing util-linux-0:2.40. 100% |  90.4 MiB/s |   3.7 MiB |  00m00s
+[ 58/235] Installing systemd-pam-0:256. 100% | 180.9 MiB/s |   1.1 MiB |  00m00s
+[ 59/235] Installing systemd-0:256.17-1 100% |  82.5 MiB/s |  16.6 MiB |  00m00s
+>>> Running %post scriptlet: systemd-0:256.17-1.fc41.x86_64                     
+>>> Finished %post scriptlet: systemd-0:256.17-1.fc41.x86_64                    
+>>> Scriptlet output:                                                           
+>>> Creating group 'systemd-journal' with GID 190.                              
+>>> Creating group 'systemd-oom' with GID 999.                                  
+>>> Creating user 'systemd-oom' (systemd Userspace OOM Killer) with UID 999 and 
+>>>                                                                             
+[ 60/235] Installing polkit-0:125-1.fc4 100% |  12.3 MiB/s | 489.6 KiB |  00m00s
+[ 61/235] Installing device-mapper-libs 100% |  45.1 MiB/s | 415.8 KiB |  00m00s
+[ 62/235] Installing device-mapper-0:1. 100% |  49.1 MiB/s | 351.8 KiB |  00m00s
+[ 63/235] Installing cryptsetup-libs-0: 100% | 220.6 MiB/s |   2.6 MiB |  00m00s
+[ 64/235] Installing openssh-0:9.9p1-4. 100% | 230.2 MiB/s |   1.4 MiB |  00m00s
+[ 65/235] Installing fakeroot-libs-0:1. 100% |  65.5 MiB/s | 134.1 KiB |  00m00s
+[ 66/235] Installing fakeroot-0:1.37.1- 100% |   3.0 MiB/s | 159.7 KiB |  00m00s
+[ 67/235] Installing libcbor-0:0.11.0-2 100% |   8.2 MiB/s |  75.3 KiB |  00m00s
+[ 68/235] Installing libfido2-0:1.15.0- 100% |  46.8 MiB/s | 239.7 KiB |  00m00s
+[ 69/235] Installing openssh-clients-0: 100% |  42.5 MiB/s |   2.7 MiB |  00m00s
+[ 70/235] Installing less-0:679-1.fc41. 100% |  37.5 MiB/s | 421.9 KiB |  00m00s
+[ 71/235] Installing git-core-0:2.52.0- 100% | 237.8 MiB/s |  24.0 MiB |  00m00s
+[ 72/235] Installing git-core-doc-0:2.5 100% | 884.2 MiB/s |  18.6 MiB |  00m00s
+[ 73/235] Installing dnf-data-0:4.24.0- 100% |  40.9 MiB/s |  41.8 KiB |  00m00s
+[ 74/235] Installing python-pip-wheel-0 100% | 620.9 MiB/s |   1.2 MiB |  00m00s
+[ 75/235] Installing libfsverity-0:1.6- 100% |   0.0   B/s |  33.6 KiB |  00m00s
+[ 76/235] Installing rpm-sign-libs-0:4. 100% |   0.0   B/s |  40.2 KiB |  00m00s
+[ 77/235] Installing rust-srpm-macros-0 100% |   5.4 MiB/s |   5.6 KiB |  00m00s
+[ 78/235] Installing qt6-srpm-macros-0: 100% |   0.0   B/s | 732.0   B |  00m00s
+[ 79/235] Installing qt5-srpm-macros-0: 100% |   0.0   B/s | 776.0   B |  00m00s
+[ 80/235] Installing efi-srpm-macros-0: 100% |   0.0   B/s |  41.2 KiB |  00m00s
+[ 81/235] Installing add-determinism-0: 100% | 471.2 MiB/s |   2.4 MiB |  00m00s
+[ 82/235] Installing build-reproducibil 100% |   0.0   B/s |   1.0 KiB |  00m00s
+[ 83/235] Installing libpkgconf-0:2.3.0 100% |  77.5 MiB/s |  79.3 KiB |  00m00s
+[ 84/235] Installing pkgconf-0:2.3.0-1. 100% |  89.0 MiB/s |  91.1 KiB |  00m00s
+[ 85/235] Installing pkgconf-m4-0:2.3.0 100% |   0.0   B/s |  14.8 KiB |  00m00s
+[ 86/235] Installing pkgconf-pkg-config 100% |   0.0   B/s |   1.8 KiB |  00m00s
+[ 87/235] Installing kmod-0:33-1.fc41.x 100% | 234.4 MiB/s | 240.0 KiB |  00m00s
+[ 88/235] Installing zig-srpm-macros-0: 100% |   0.0   B/s |   1.7 KiB |  00m00s
+[ 89/235] Installing perl-srpm-macros-0 100% |   0.0   B/s |   1.1 KiB |  00m00s
+[ 90/235] Installing package-notes-srpm 100% |   0.0   B/s |   2.0 KiB |  00m00s
+[ 91/235] Installing openblas-srpm-macr 100% |   0.0   B/s | 392.0   B |  00m00s
+[ 92/235] Installing ocaml-srpm-macros- 100% |   0.0   B/s |   2.2 KiB |  00m00s
+[ 93/235] Installing lua-srpm-macros-0: 100% |   0.0   B/s |   1.9 KiB |  00m00s
+[ 94/235] Installing kernel-srpm-macros 100% |   2.3 MiB/s |   2.3 KiB |  00m00s
+[ 95/235] Installing gnat-srpm-macros-0 100% |   0.0   B/s |   1.3 KiB |  00m00s
+[ 96/235] Installing ghc-srpm-macros-0: 100% |   0.0   B/s |   1.0 KiB |  00m00s
+[ 97/235] Installing fpc-srpm-macros-0: 100% |   0.0   B/s | 420.0   B |  00m00s
+[ 98/235] Installing ansible-srpm-macro 100% |   0.0   B/s |  36.2 KiB |  00m00s
+[ 99/235] Installing jansson-0:2.13.1-1 100% |  87.6 MiB/s |  89.7 KiB |  00m00s
+[100/235] Installing binutils-0:2.43.1- 100% | 467.4 MiB/s |  27.6 MiB |  00m00s
+[101/235] Installing debugedit-0:5.1-6. 100% | 198.9 MiB/s | 203.6 KiB |  00m00s
+[102/235] Installing mpdecimal-0:2.5.1- 100% | 201.2 MiB/s | 206.0 KiB |  00m00s
+[103/235] Installing libb2-0:0.98.1-12. 100% |  10.6 MiB/s |  43.3 KiB |  00m00s
+[104/235] Installing python3-libs-0:3.1 100% | 221.5 MiB/s |  41.0 MiB |  00m00s
+[105/235] Installing python3-0:3.13.9-1 100% |  11.3 MiB/s |  34.6 KiB |  00m00s
+[106/235] Installing python3-six-0:1.16 100% |  39.3 MiB/s | 120.7 KiB |  00m00s
+[107/235] Installing python3-rpm-0:4.20 100% |  43.7 MiB/s | 179.1 KiB |  00m00s
+[108/235] Installing python3-idna-0:3.7 100% |  98.0 MiB/s | 602.1 KiB |  00m00s
+[109/235] Installing python3-urllib3-0: 100% |  71.8 MiB/s |   1.0 MiB |  00m00s
+[110/235] Installing python3-libdnf-0:0 100% | 124.1 MiB/s |   3.8 MiB |  00m00s
+[111/235] Installing python3-hawkey-0:0 100% |   9.2 MiB/s | 309.3 KiB |  00m00s
+[112/235] Installing unbound-libs-0:1.2 100% | 132.4 MiB/s |   1.5 MiB |  00m00s
+[113/235] Installing python3-dateutil-1 100% |  79.3 MiB/s | 892.9 KiB |  00m00s
+[114/235] Installing python3-construct- 100% | 146.3 MiB/s |   1.0 MiB |  00m00s
+[115/235] Installing python3-pybeam-0:0 100% |  12.4 MiB/s |  50.8 KiB |  00m00s
+[116/235] Installing python3-typing-ext 100% | 152.0 MiB/s | 466.9 KiB |  00m00s
+[117/235] Installing python3-utils-0:3. 100% |  35.8 MiB/s | 183.2 KiB |  00m00s
+[118/235] Installing python3-progressba 100% |  64.7 MiB/s | 265.1 KiB |  00m00s
+[119/235] Installing python3-dbus-0:1.3 100% |  86.9 MiB/s | 533.8 KiB |  00m00s
+[120/235] Installing python3-distro-0:1 100% |  66.1 MiB/s | 203.1 KiB |  00m00s
+[121/235] Installing python3-systemd-0: 100% |  44.6 MiB/s | 365.5 KiB |  00m00s
+[122/235] Installing python3-enchant-0: 100% |  61.9 MiB/s | 380.3 KiB |  00m00s
+[123/235] Installing python3-file-magic 100% |  15.2 MiB/s |  31.0 KiB |  00m00s
+[124/235] Installing python3-pyxdg-0:0. 100% |  72.9 MiB/s | 447.7 KiB |  00m00s
+[125/235] Installing python3-tomli-w-0: 100% |  15.4 MiB/s |  31.6 KiB |  00m00s
+[126/235] Installing python3-zstandard- 100% | 228.1 MiB/s |   2.1 MiB |  00m00s
+[127/235] Installing python3-argcomplet 100% |  40.4 MiB/s | 330.7 KiB |  00m00s
+[128/235] Installing python3-charset-no 100% |  31.7 MiB/s | 324.7 KiB |  00m00s
+[129/235] Installing python3-requests-0 100% |  68.1 MiB/s | 488.3 KiB |  00m00s
+[130/235] Installing python3-packaging- 100% |  79.6 MiB/s | 570.6 KiB |  00m00s
+[131/235] Installing python3-libcomps-0 100% |  47.5 MiB/s | 145.9 KiB |  00m00s
+[132/235] Installing python3-dnf-0:4.24 100% |  88.7 MiB/s |   2.7 MiB |  00m00s
+[133/235] Installing python3-dnf-plugin 100% |  81.0 MiB/s |   1.2 MiB |  00m00s
+[134/235] Installing python3-rpmautospe 100% |   6.6 MiB/s |  13.5 KiB |  00m00s
+[135/235] Installing python3-pysocks-0: 100% |  33.9 MiB/s | 104.2 KiB |  00m00s
+[136/235] Installing pcsc-lite-ccid-0:1 100% |  22.1 MiB/s | 407.2 KiB |  00m00s
+[137/235] Installing pcsc-lite-0:2.3.1- 100% |   4.0 MiB/s | 225.1 KiB |  00m00s
+>>> Running %post scriptlet: pcsc-lite-0:2.3.1-1.fc41.x86_64                    
+>>> Finished %post scriptlet: pcsc-lite-0:2.3.1-1.fc41.x86_64                   
+>>> Scriptlet output:                                                           
+>>> Created symlink '/etc/systemd/system/sockets.target.wants/pcscd.socket' 
+>>>                                                                             
+[138/235] Installing dash-0:0.5.12-4.fc 100% |   6.1 MiB/s | 168.5 KiB |  00m00s
+[139/235] Installing ed-0:1.20.2-2.fc41 100% |  36.4 MiB/s | 149.2 KiB |  00m00s
+[140/235] Installing patch-0:2.7.6-25.f 100% |  52.4 MiB/s | 268.2 KiB |  00m00s
+[141/235] Installing cpio-0:2.15-2.fc41 100% | 366.6 MiB/s |   1.1 MiB |  00m00s
+[142/235] Installing pyproject-srpm-mac 100% |   2.4 MiB/s |   2.5 KiB |  00m00s
+[143/235] Installing rpm-build-0:4.20.1 100% |  16.5 MiB/s | 202.3 KiB |  00m00s
+[144/235] Installing fonts-srpm-macros- 100% |  13.9 MiB/s |  57.0 KiB |  00m00s
+[145/235] Installing forge-srpm-macros- 100% |  19.7 MiB/s |  40.3 KiB |  00m00s
+[146/235] Installing go-srpm-macros-0:3 100% |  61.6 MiB/s |  63.0 KiB |  00m00s
+[147/235] Installing python-srpm-macros 100% |  25.5 MiB/s |  52.2 KiB |  00m00s
+[148/235] Installing redhat-rpm-config- 100% |  23.2 MiB/s | 190.2 KiB |  00m00s
+[149/235] Installing ncurses-0:6.5-2.20 100% |  26.9 MiB/s | 633.9 KiB |  00m00s
+[150/235] Installing groff-base-0:1.23. 100% |  61.5 MiB/s |   3.9 MiB |  00m00s
+[151/235] Installing perl-Digest-0:1.20 100% |   7.2 MiB/s |  37.1 KiB |  00m00s
+[152/235] Installing perl-Digest-MD5-0: 100% |  15.1 MiB/s |  61.7 KiB |  00m00s
+[153/235] Installing perl-B-0:1.89-517. 100% |  27.2 MiB/s | 501.4 KiB |  00m00s
+[154/235] Installing perl-FileHandle-0: 100% |   3.2 MiB/s |   9.8 KiB |  00m00s
+[155/235] Installing perl-MIME-Base32-0 100% |   7.9 MiB/s |  32.2 KiB |  00m00s
+[156/235] Installing perl-Data-Dumper-0 100% |  13.9 MiB/s | 113.6 KiB |  00m00s
+[157/235] Installing perl-libnet-0:3.15 100% |  19.2 MiB/s | 294.7 KiB |  00m00s
+[158/235] Installing perl-AutoLoader-0: 100% |  20.5 MiB/s |  20.9 KiB |  00m00s
+[159/235] Installing perl-IO-Socket-IP- 100% |  49.9 MiB/s | 102.2 KiB |  00m00s
+[160/235] Installing perl-URI-0:5.30-1. 100% |  29.2 MiB/s | 269.5 KiB |  00m00s
+[161/235] Installing perl-Text-Tabs+Wra 100% |  23.3 MiB/s |  23.9 KiB |  00m00s
+[162/235] Installing perl-Pod-Escapes-1 100% |  25.3 MiB/s |  25.9 KiB |  00m00s
+[163/235] Installing perl-if-0:0.61.000 100% |   6.1 MiB/s |   6.2 KiB |  00m00s
+[164/235] Installing perl-Time-Local-2: 100% |  68.9 MiB/s |  70.6 KiB |  00m00s
+[165/235] Installing perl-Net-SSLeay-0: 100% | 123.9 MiB/s |   1.4 MiB |  00m00s
+[166/235] Installing perl-File-Path-0:2 100% |  63.0 MiB/s |  64.5 KiB |  00m00s
+[167/235] Installing perl-locale-0:1.12 100% |   6.7 MiB/s |   6.9 KiB |  00m00s
+[168/235] Installing perl-IO-Socket-SSL 100% | 172.7 MiB/s | 707.4 KiB |  00m00s
+[169/235] Installing perl-Term-ANSIColo 100% |  96.9 MiB/s |  99.2 KiB |  00m00s
+[170/235] Installing perl-Term-Cap-0:1. 100% |  29.9 MiB/s |  30.6 KiB |  00m00s
+[171/235] Installing perl-Pod-Simple-1: 100% | 111.4 MiB/s | 570.5 KiB |  00m00s
+[172/235] Installing perl-POSIX-0:2.20- 100% | 115.4 MiB/s | 236.4 KiB |  00m00s
+[173/235] Installing perl-File-Temp-1:0 100% |  80.1 MiB/s | 164.1 KiB |  00m00s
+[174/235] Installing perl-IPC-Open3-0:1 100% |  22.7 MiB/s |  23.3 KiB |  00m00s
+[175/235] Installing perl-Class-Struct- 100% |  25.3 MiB/s |  25.9 KiB |  00m00s
+[176/235] Installing perl-HTTP-Tiny-0:0 100% |  76.4 MiB/s | 156.4 KiB |  00m00s
+[177/235] Installing perl-Socket-4:2.03 100% |  61.6 MiB/s | 126.1 KiB |  00m00s
+[178/235] Installing perl-Symbol-0:1.09 100% |   0.0   B/s |   7.2 KiB |  00m00s
+[179/235] Installing perl-SelectSaver-0 100% |   0.0   B/s |   2.6 KiB |  00m00s
+[180/235] Installing perl-File-stat-0:1 100% |   0.0   B/s |  13.1 KiB |  00m00s
+[181/235] Installing perl-podlators-1:6 100% | 313.9 MiB/s | 321.4 KiB |  00m00s
+[182/235] Installing perl-Pod-Perldoc-0 100% | 165.3 MiB/s | 169.3 KiB |  00m00s
+[183/235] Installing perl-Text-ParseWor 100% |   0.0   B/s |  14.6 KiB |  00m00s
+[184/235] Installing perl-Fcntl-0:1.18- 100% |   0.0   B/s |  50.1 KiB |  00m00s
+[185/235] Installing perl-base-0:2.27-5 100% |   0.0   B/s |  12.9 KiB |  00m00s
+[186/235] Installing perl-mro-0:1.29-51 100% |   0.0   B/s |  46.7 KiB |  00m00s
+[187/235] Installing perl-overloading-0 100% |   0.0   B/s |   5.5 KiB |  00m00s
+[188/235] Installing perl-IO-0:1.55-517 100% | 151.7 MiB/s | 155.4 KiB |  00m00s
+[189/235] Installing perl-Pod-Usage-4:2 100% |   0.0   B/s |  86.3 KiB |  00m00s
+[190/235] Installing perl-constant-0:1. 100% |   0.0   B/s |  27.4 KiB |  00m00s
+[191/235] Installing perl-parent-1:0.24 100% |   0.0   B/s |  10.7 KiB |  00m00s
+[192/235] Installing perl-File-Basename 100% |   0.0   B/s |  14.6 KiB |  00m00s
+[193/235] Installing perl-Errno-0:1.38- 100% |   0.0   B/s |   8.7 KiB |  00m00s
+[194/235] Installing perl-MIME-Base64-0 100% |  47.2 MiB/s |  48.4 KiB |  00m00s
+[195/235] Installing perl-vars-0:1.05-5 100% |   0.0   B/s |   4.3 KiB |  00m00s
+[196/235] Installing perl-Scalar-List-U 100% | 149.0 MiB/s | 152.6 KiB |  00m00s
+[197/235] Installing perl-Getopt-Std-0: 100% |   0.0   B/s |  11.7 KiB |  00m00s
+[198/235] Installing perl-overload-0:1. 100% |   0.0   B/s |  71.9 KiB |  00m00s
+[199/235] Installing perl-Storable-1:3. 100% | 228.5 MiB/s | 234.0 KiB |  00m00s
+[200/235] Installing perl-Getopt-Long-1 100% | 143.8 MiB/s | 147.2 KiB |  00m00s
+[201/235] Installing perl-Exporter-0:5. 100% |   0.0   B/s |  55.6 KiB |  00m00s
+[202/235] Installing perl-Carp-0:1.54-5 100% |   0.0   B/s |  47.7 KiB |  00m00s
+[203/235] Installing perl-DynaLoader-0: 100% |  31.7 MiB/s |  32.5 KiB |  00m00s
+[204/235] Installing perl-PathTools-0:3 100% |  92.1 MiB/s | 188.6 KiB |  00m00s
+[205/235] Installing perl-Encode-4:3.21 100% | 131.1 MiB/s |   4.7 MiB |  00m00s
+[206/235] Installing perl-libs-4:5.40.3 100% | 102.1 MiB/s |   9.9 MiB |  00m00s
+[207/235] Installing perl-interpreter-4 100% |  60.7 MiB/s | 124.2 KiB |  00m00s
+[208/235] Installing devscripts-checkba 100% |  52.6 MiB/s |  53.8 KiB |  00m00s
+[209/235] Installing rpmlint-fedora-lic 100% |  24.3 MiB/s |  24.9 KiB |  00m00s
+[210/235] Installing rpmlint-0:2.6.1-1. 100% |  51.9 MiB/s |   1.1 MiB |  00m00s
+[211/235] Installing perl-TermReadKey-0 100% |  32.4 MiB/s |  66.3 KiB |  00m00s
+[212/235] Installing perl-Error-1:0.170 100% |  39.3 MiB/s |  80.5 KiB |  00m00s
+[213/235] Installing perl-lib-0:0.65-51 100% |   8.7 MiB/s |   8.9 KiB |  00m00s
+[214/235] Installing perl-Git-0:2.52.0- 100% |  63.8 MiB/s |  65.4 KiB |  00m00s
+[215/235] Installing git-0:2.52.0-1.fc4 100% |  56.4 MiB/s |  57.7 KiB |  00m00s
+[216/235] Installing perl-NDBM_File-0:1 100% |  11.0 MiB/s |  33.7 KiB |  00m00s
+[217/235] Installing rpmdevtools-0:9.6- 100% |  24.3 MiB/s | 223.8 KiB |  00m00s
+[218/235] Installing python3-urllib3+so 100% | 121.1 KiB/s | 124.0   B |  00m00s
+[219/235] Installing python3-rpmautospe 100% |  44.2 MiB/s | 452.6 KiB |  00m00s
+[220/235] Installing dnf-plugins-core-0 100% |   0.0   B/s |  26.0 KiB |  00m00s
+[221/235] Installing python3-unbound-0: 100% | 173.8 MiB/s | 533.9 KiB |  00m00s
+[222/235] Installing unbound-anchor-0:1 100% |   3.2 MiB/s |  59.2 KiB |  00m00s
+>>> Running %post scriptlet: unbound-anchor-0:1.24.1-1.fc41.x86_64              
+>>> Finished %post scriptlet: unbound-anchor-0:1.24.1-1.fc41.x86_64             
+>>> Scriptlet output:                                                           
+>>> Created symlink '/etc/systemd/system/timers.target.wants/unbound-anchor.time
+>>>                                                                             
+[223/235] Installing python-unversioned 100% | 207.0 KiB/s | 424.0   B |  00m00s
+[224/235] Installing systemd-udev-0:256 100% |  36.0 MiB/s |  12.2 MiB |  00m00s
+>>> Running %post scriptlet: systemd-udev-0:256.17-1.fc41.x86_64                
+>>> Finished %post scriptlet: systemd-udev-0:256.17-1.fc41.x86_64               
+>>> Scriptlet output:                                                           
+>>> Created symlink '/etc/systemd/system/dbus-org.freedesktop.home1.service' 
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/systemd-homed.s
+>>> Created symlink '/etc/systemd/system/systemd-homed.service.wants/systemd-hom
+>>> Created symlink '/etc/systemd/system/dbus-org.freedesktop.oom1.service' 
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/systemd-oomd.se
+>>> Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pstore.ser
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/remote-cryptset
+>>>                                                                             
+[225/235] Installing polkit-pkla-compat 100% |  24.0 MiB/s |  98.3 KiB |  00m00s
+[226/235] Installing systemd-networkd-0 100% |  65.8 MiB/s |   2.1 MiB |  00m00s
+[227/235] Installing systemd-resolved-0 100% |  22.0 MiB/s | 675.2 KiB |  00m00s
+>>> Running %post scriptlet: systemd-resolved-0:256.17-1.fc41.x86_64            
+>>> Finished %post scriptlet: systemd-resolved-0:256.17-1.fc41.x86_64           
+>>> Scriptlet output:                                                           
+>>> Created symlink '/etc/systemd/system/dbus-org.freedesktop.resolve1.service' 
+>>> Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-resolved.s
+>>>                                                                             
+[228/235] Installing pinentry-0:1.3.1-2 100% |  84.7 MiB/s | 260.3 KiB |  00m00s
+[229/235] Installing libxkbcommon-0:1.7 100% | 110.1 MiB/s | 338.1 KiB |  00m00s
+[230/235] Installing hunspell-en-0:0.20 100% | 180.5 MiB/s |   1.1 MiB |  00m00s
+[231/235] Installing rpm-plugin-systemd 100% |   8.4 MiB/s |  17.3 KiB |  00m00s
+[232/235] Installing gnupg2-smime-0:2.4 100% | 141.4 MiB/s | 579.1 KiB |  00m00s
+[233/235] Installing qrencode-libs-0:4. 100% |  53.0 MiB/s | 162.7 KiB |  00m00s
+[234/235] Installing systemd-rpm-macros 100% |   3.7 MiB/s |  11.2 KiB |  00m00s
+[235/235] Installing glibc-gconv-extra- 100% |   6.9 MiB/s |   8.0 MiB |  00m01s
+>>> Running %triggerin scriptlet: systemd-0:256.17-1.fc41.x86_64                
+>>> Finished %triggerin scriptlet: systemd-0:256.17-1.fc41.x86_64               
+>>> Scriptlet output:                                                           
+>>> Creating group 'systemd-coredump' with GID 997.                             
+>>> Creating user 'systemd-coredump' (systemd Core Dumper) with UID 997 and GID 
+>>> Creating group 'systemd-network' with GID 192.                              
+>>> Creating user 'systemd-network' (systemd Network Management) with UID 192 an
+>>> Creating group 'systemd-resolve' with GID 193.                              
+>>> Creating user 'systemd-resolve' (systemd Resolver) with UID 193 and GID 193.
+>>> Creating group 'systemd-timesync' with GID 996.                             
+>>> Creating user 'systemd-timesync' (systemd Time Synchronization) with UID 996
+>>>                                                                             
+Complete!
+dnf builddep -y "rpm-build/SPECS/securedrop-workstation-dom0-config.spec"
+Updating and loading repositories:
+Repositories loaded.
+Package "systemd-rpm-macros-256.17-1.fc41.noarch" is already installed.
+
+Package                 Arch   Version       Repository      Size
+Installing:
+ python3-devel          x86_64 3.13.9-1.fc41 updates      1.8 MiB
+Installing dependencies:
+ pyproject-rpm-macros   noarch 1.18.5-1.fc41 updates    115.0 KiB
+ python-rpm-macros      noarch 3.13-5.fc41   updates     22.1 KiB
+ python3-rpm-generators noarch 14-11.fc41    fedora      81.7 KiB
+ python3-rpm-macros     noarch 3.13-5.fc41   updates      6.4 KiB
+Installing weak dependencies:
+ python3-pip            noarch 24.2-3.fc41   updates     11.4 MiB
+
+Transaction Summary:
+ Installing:         6 packages
+
+Total size of inbound packages is 3 MiB. Need to download 3 MiB.
+After this operation, 13 MiB extra will be used (install 13 MiB, remove 0 B).
+[1/6] python-rpm-macros-0:3.13-5.fc41.n 100% |  23.4 KiB/s |  16.4 KiB |  00m01s
+[2/6] pyproject-rpm-macros-0:1.18.5-1.f 100% |  47.2 KiB/s |  44.4 KiB |  00m01s
+[3/6] python3-devel-0:3.13.9-1.fc41.x86 100% | 181.7 KiB/s | 407.0 KiB |  00m02s
+[4/6] python3-rpm-macros-0:3.13-5.fc41. 100% |   7.0 KiB/s |  11.2 KiB |  00m02s
+[5/6] python3-rpm-generators-0:14-11.fc 100% |  20.5 KiB/s |  29.3 KiB |  00m01s
+[6/6] python3-pip-0:24.2-3.fc41.noarch  100% | 305.9 KiB/s |   2.7 MiB |  00m09s
+--------------------------------------------------------------------------------
+[6/6] Total                             100% | 261.6 KiB/s |   3.2 MiB |  00m13s
+Running transaction
+[1/8] Verify package files              100% | 750.0   B/s |   6.0   B |  00m00s
+[2/8] Prepare transaction               100% | 260.0   B/s |   6.0   B |  00m00s
+[3/8] Installing python-rpm-macros-0:3. 100% |   7.4 MiB/s |  22.8 KiB |  00m00s
+[4/8] Installing python3-rpm-macros-0:3 100% |   2.2 MiB/s |   6.7 KiB |  00m00s
+[5/8] Installing pyproject-rpm-macros-0 100% |  16.3 MiB/s | 117.0 KiB |  00m00s
+[6/8] Installing python3-rpm-generators 100% |  20.2 MiB/s |  82.9 KiB |  00m00s
+[7/8] Installing python3-devel-0:3.13.9 100% |  36.6 MiB/s |   1.8 MiB |  00m00s
+[8/8] Installing python3-pip-0:24.2-3.f 100% |  61.7 MiB/s |  11.7 MiB |  00m00s
+Complete!
+Removed 18 files, 11 directories (total of 105 MiB). 0 errors occurred.
+--> 118f685109ea
+STEP 8/11: RUN rm -rf rpm-build
+--> 6ae1e26d898f
+STEP 9/11: ARG USER_NAME=root
+--> c8085b483919
+STEP 10/11: ARG USER_ID=0
+--> 84d06d7908d5
+STEP 11/11: RUN if test $USER_NAME != root ; then       useradd --no-create-home --home-dir /tmp --uid $USER_ID $USER_NAME       && echo "$USER_NAME ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers ;     fi
+COMMIT securedrop-workstation-dom0-config41
+--> 126f7b618376
+Successfully tagged localhost/securedrop-workstation-dom0-config41:latest
+126f7b618376a95d503bd45d091d71b9287817b226331096eaefe1da52a6b24f
+Removing rpm-build/BUILD/
+Removing rpm-build/RPMS/noarch/
+Building target platforms: noarch
+Building for target noarch
+setting SOURCE_DATE_EPOCH=1796256000
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.iobKzZ
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.A0IJdL
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ CFLAGS='-O2 -g '
++ export CFLAGS
++ CXXFLAGS='-O2 -g '
++ export CXXFLAGS
++ FFLAGS='-O2 -g -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -g -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.jZVEUs
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ '[' /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT '!=' / ']'
++ rm -rf /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT
+++ dirname /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT
++ mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ mkdir /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT
++ CFLAGS='-O2 -g '
++ export CFLAGS
++ CXXFLAGS='-O2 -g '
++ export CXXFLAGS
++ FFLAGS='-O2 -g -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -g -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/securedrop_manage
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/sdw_notify
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/sdw_updater
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/sdw_util
++ install -m 644 securedrop_manage/__init__.py securedrop_manage/__main__.py securedrop_manage/config_types.py securedrop_manage/main.py securedrop_manage/products.py securedrop_manage/tails_import.py securedrop_manage/usb.py securedrop_manage/validate.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/securedrop_manage/
++ install -m 644 sdw_notify/Notify.py sdw_notify/NotifyApp.py sdw_notify/__init__.py sdw_notify/strings.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/sdw_notify/
++ install -m 644 sdw_updater/Updater.py sdw_updater/UpdaterApp.py sdw_updater/UpdaterAppUiQt6.py sdw_updater/__init__.py sdw_updater/strings.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/sdw_updater/
++ install -m 644 sdw_util/Util.py sdw_util/__init__.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/python3.13/site-packages/sdw_util/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/
++ cp -a securedrop_salt /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/
++ chmod -R u=rwX,go=rX /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/securedrop_salt
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/securedrop-workstation-dom0-config
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/opt/securedrop
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/securedrop
++ install -m 755 files/update-xfce-settings /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/securedrop/
++ install -m 755 files/securedrop-manage.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/securedrop-manage
++ ln -s securedrop-manage /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/sdw-admin
++ install -m 755 files/sdw-upgrade.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/sdw-upgrade
++ install -m 644 files/config.json.example /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/securedrop-workstation-dom0-config/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/applications/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/icons/hicolor/128x128/apps/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/icons/hicolor/scalable/apps/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/var/lib/securedrop-workstation-dom0-config/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/system
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user-preset/
++ install -m 644 files/press.freedom.SecureDropUpdater.desktop /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT//usr/share/applications/
++ install -m 644 files/press.freedom.SecureDropUpdater.desktop /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/securedrop_salt/press.freedom.SecureDropUpdater.desktop
++ install -m 644 files/securedrop-128x128.png /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/icons/hicolor/128x128/apps/securedrop.png
++ install -m 644 files/securedrop-scalable.svg /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/icons/hicolor/scalable/apps/securedrop.svg
++ install -m 755 files/sdw-updater.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/sdw-updater
++ install -m 755 files/sdw-notify.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/sdw-notify
++ install -m 755 files/sdw-login.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/sdw-login
++ install -m 644 files/sdw-notify.service /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user/
++ install -m 644 files/sdw-notify.timer /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user/
++ install -m 755 files/securedrop-submission-key.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/securedrop-submission-key
++ install -m 644 files/securedrop-logind-override-disable.service /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/system/
++ install -m 644 files/94-securedrop-dom0-manager-user.preset /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user-preset/
++ install -m 644 files/95-securedrop-systemd-user.preset /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user-preset/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/31-securedrop-journalist.policy /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/32-securedrop-journalist.policy /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/36-securedrop-journalist.policy /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 755 files/securedrop-usb-attach.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/bin/securedrop-usb-attach
++ install -m 644 files/securedrop-usb-attach.service /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes-rpc/
++ install -m 755 files/securedrop.GetSecretKeys.py /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes-rpc/securedrop.GetSecretKeys
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/securedrop/icons
++ install -m 644 files/securedrop-128x128.png /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/securedrop/icons/sd-logo.png
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/securedrop/products
++ install -m 644 files/products/admin-workstation.json files/products/journalist-workstation.json /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/securedrop/products/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/systemd/logind.conf.d/
++ install -m 644 files/10-securedrop-logind_override.conf /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/systemd/logind.conf.d/
++ install -m 644 files/securedrop-user-xfce-settings.service /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user/
++ install -m 644 files/securedrop-user-xfce-icon-size.service /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/lib/systemd/user/
++ cp -a securedrop_shared /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/securedrop_shared
++ chmod -R u=rwX,go=rX /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/securedrop_shared
++ cp -a admin_salt /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/admin_salt
++ chmod -R u=rwX,go=rX /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/admin_salt
++ install -m 644 securedrop_salt/apt_freedom_press.sources.j2 /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/admin_salt/
++ install -m 644 securedrop_salt/apt-test_freedom_press.sources.j2 /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/srv/salt/admin_salt/
++ install -m 755 -d /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/31-securedrop-admin.policy /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/32-securedrop-admin.policy /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/36-securedrop-admin.policy /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/etc/qubes/policy.d/
++ install -m 644 files/admin-applications/press.freedom.SecureDropAdminDisks.desktop files/admin-applications/press.freedom.SecureDropAdminFiles.desktop files/admin-applications/press.freedom.SecureDropAdminFirewallBrowser.desktop files/admin-applications/press.freedom.SecureDropAdminKeePassXC.desktop files/admin-applications/press.freedom.SecureDropAdminTerminal.desktop files/admin-applications/press.freedom.SecureDropDom0Terminal.desktop files/admin-applications/press.freedom.SecureDropJournalistInterface.desktop files/admin-applications/press.freedom.SecureDropSourceInterface.desktop files/admin-applications/press.freedom.SecureDropSshApp.desktop files/admin-applications/press.freedom.SecureDropSshMon.desktop /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/applications/
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/brp-strip /usr/bin/strip
++ /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
++ /usr/lib/rpm/brp-remove-la-files
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-determinism --brp -j2 /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT
+Scanned 43 directories and 106 files,
+               processed 0 inodes,
+               0 modified (0 replaced + 0 rewritten),
+               0 unsupported format, 0 errors
+Processing files: securedrop-workstation-dom0-config-2.0.0~rc1-1.fc41.noarch
+Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.BJdqpg
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ DOCDIR=/home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-workstation-dom0-config
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export DOCDIR
++ /usr/bin/mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-workstation-dom0-config
++ cp -pr /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/securedrop-workstation-dom0-config-2.0.0~rc1/README.md /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-workstation-dom0-config
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.37CR13
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ LICENSEDIR=/home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-workstation-dom0-config
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export LICENSEDIR
++ /usr/bin/mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-workstation-dom0-config
++ cp -pr /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/securedrop-workstation-dom0-config-2.0.0~rc1/LICENSE /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-workstation-dom0-config
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Provides: application() application(press.freedom.SecureDropUpdater.desktop) securedrop-workstation-dom0-config = 2.0.0~rc1-1.fc41
+Requires(interp): /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(preun): /bin/sh
+Requires: /usr/bin/bash /usr/bin/python3
+Processing files: securedrop-admin-dom0-config-2.0.0~rc1-1.fc41.noarch
+Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.vyDp4C
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ DOCDIR=/home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-admin-dom0-config
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export DOCDIR
++ /usr/bin/mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-admin-dom0-config
++ cp -pr /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/securedrop-workstation-dom0-config-2.0.0~rc1/README.md /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-admin-dom0-config
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.vrx8uX
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ LICENSEDIR=/home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-admin-dom0-config
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export LICENSEDIR
++ /usr/bin/mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-admin-dom0-config
++ cp -pr /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/securedrop-workstation-dom0-config-2.0.0~rc1/LICENSE /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-admin-dom0-config
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Provides: application() application(press.freedom.SecureDropAdminDisks.desktop) application(press.freedom.SecureDropAdminFiles.desktop) application(press.freedom.SecureDropAdminFirewallBrowser.desktop) application(press.freedom.SecureDropAdminKeePassXC.desktop) application(press.freedom.SecureDropAdminTerminal.desktop) application(press.freedom.SecureDropDom0Terminal.desktop) application(press.freedom.SecureDropJournalistInterface.desktop) application(press.freedom.SecureDropSourceInterface.desktop) application(press.freedom.SecureDropSshApp.desktop) application(press.freedom.SecureDropSshMon.desktop) securedrop-admin-dom0-config = 2.0.0~rc1-1.fc41
+Requires(interp): /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(preun): /bin/sh
+Processing files: securedrop-dom0-manager-2.0.0~rc1-1.fc41.noarch
+Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.RvMXFy
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ DOCDIR=/home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-dom0-manager
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export DOCDIR
++ /usr/bin/mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-dom0-manager
++ cp -pr /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/securedrop-workstation-dom0-config-2.0.0~rc1/README.md /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/doc/securedrop-dom0-manager
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.oNtjoC
++ umask 022
++ cd /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build
++ cd securedrop-workstation-dom0-config-2.0.0~rc1
++ LICENSEDIR=/home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-dom0-manager
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export LICENSEDIR
++ /usr/bin/mkdir -p /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-dom0-manager
++ cp -pr /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/securedrop-workstation-dom0-config-2.0.0~rc1/LICENSE /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT/usr/share/licenses/securedrop-dom0-manager
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Provides: securedrop-dom0-manager = 2.0.0~rc1-1.fc41
+Requires(interp): /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(preun): /bin/sh
+Requires: /usr/bin/python3 python(abi) = 3.13
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/user/securedrop-workstation/rpm-build/BUILD/securedrop-workstation-dom0-config-2.0.0_rc1-build/BUILDROOT
+Wrote: /home/user/securedrop-workstation/rpm-build/RPMS/noarch/securedrop-workstation-dom0-config-2.0.0~rc1-1.fc41.noarch.rpm
+Wrote: /home/user/securedrop-workstation/rpm-build/RPMS/noarch/securedrop-dom0-manager-2.0.0~rc1-1.fc41.noarch.rpm
+Wrote: /home/user/securedrop-workstation/rpm-build/RPMS/noarch/securedrop-admin-dom0-config-2.0.0~rc1-1.fc41.noarch.rpm
+checking mtimes in securedrop-workstation-dom0-config-2.0.0~rc1-1.fc41.noarch.rpm: 2026-12-03 00:00:00+00:00
+checking mtimes in securedrop-dom0-manager-2.0.0~rc1-1.fc41.noarch.rpm: 2026-12-03 00:00:00+00:00
+checking mtimes in securedrop-admin-dom0-config-2.0.0~rc1-1.fc41.noarch.rpm: 2026-12-03 00:00:00+00:00
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+[1m================================================================================ rpmlint session starts ================================================================================[0m
+rpmlint: 2.6.1
+configuration:
+    /usr/lib/python3.13/site-packages/rpmlint/configdefaults.toml
+    /etc/xdg/rpmlint/fedora-spdx-licenses.toml
+    /etc/xdg/rpmlint/fedora.toml
+    /etc/xdg/rpmlint/scoring.toml
+    /etc/xdg/rpmlint/users-groups.toml
+    /etc/xdg/rpmlint/warn-on-functions.toml
+rpmlintrc: [PosixPath('rpm-build/SPECS/securedrop-workstation-dom0-config.rpmlintrc')]
+[1mchecks: 32, packages: 4[0m
+
+[1m========================================== 3 packages and 1 specfiles checked; 0 errors, 0 warnings, 47 filtered, 0 badness; has taken 0.4 s ===========================================[0m
+
+Build complete! RPMs and their checksums are:
+
+./scripts/build-rpm.sh: line 32: TOPLEVEL: unbound variable
+3ab3b380ac1985153fd49f8012f44c137745ed4346b3404890ceed37ac362b5d  rpm-build/RPMS/noarch/securedrop-admin-dom0-config-2.0.0~rc1-1.fc41.noarch.rpm
+e55a9cb7b3763485d12f9922a1ca28b60d9c99c709ff1d226b1db817abd0862e  rpm-build/RPMS/noarch/securedrop-dom0-manager-2.0.0~rc1-1.fc41.noarch.rpm
+5f5f9f5cf2dd032b96ca4657d75fab95cbe0e201373f30bb3891040ea6e646f2  rpm-build/RPMS/noarch/securedrop-workstation-dom0-config-2.0.0~rc1-1.fc41.noarch.rpm
+
+Script done on 2026-12-03 19:22:46+00:00 [COMMAND_EXIT_CODE="0"]
